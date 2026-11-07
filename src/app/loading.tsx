@@ -1,0 +1,1 @@
+export default function Loading(){return <div className="container section" role="status"><span className="eyebrow">A fresh perspective is on its way</span><div className="loading-line"/><div className="loading-line"/><p className="note">Loading…</p></div>;}

@@ -1,0 +1,39 @@
+:root {
+  /* Sampled from the original supplied logo. See docs/design-system.md. */
+  --brand-forest: #103725;
+  --brand-lime: #a1fe3e;
+  --brand-cyan: #5df8fd;
+  --brand-mint: #4afbad;
+  --brand-white: #eefefe;
+  --color-background: #071e16;
+  --color-surface: #0d2a1f;
+  --color-raised: #153a2c;
+  --color-primary: var(--brand-lime);
+  --color-secondary: var(--brand-cyan);
+  --color-accent: var(--brand-mint);
+  --color-heading: var(--brand-white);
+  --color-text: #b9cdc2;
+  --color-muted: #94b09f;
+  --color-border: #2b4b3b;
+  --color-on-primary: #103725;
+  --color-light: #eef3ed;
+  --color-dark-text: #103725;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --container: 1200px;
+  --shadow-card: 0 24px 60px rgb(0 0 0 / 16%);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  color-scheme: dark;
+}

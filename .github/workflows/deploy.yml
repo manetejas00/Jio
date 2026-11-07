@@ -1,0 +1,94 @@
+name: Hostinger Production Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: production_deployment
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    name: Build & Verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Verify TypeScript & Build
+        run: |
+          chmod +x deployment/*.sh
+          ./deployment/pre-deploy-check.sh
+
+      - name: Prepare Deployment Artifacts
+        run: |
+          mkdir -p dist_staging
+          cp -R .next/standalone/* dist_staging/
+          mkdir -p dist_staging/.next/static
+          cp -R .next/static/* dist_staging/.next/static/
+          mkdir -p dist_staging/public
+          cp -R public/* dist_staging/public/
+          mkdir -p dist_staging/deployment
+          cp deployment/ecosystem.config.cjs dist_staging/deployment/
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: thenaturalbites-production-build
+          path: dist_staging/
+          retention-days: 2
+
+  deploy-to-hostinger:
+    name: Deploy to Hostinger
+    needs: validate-and-build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout Repository for Scripts
+        uses: actions/checkout@v4
+
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: thenaturalbites-production-build
+          path: dist_staging/
+
+      - name: Set up SSH Key for Hostinger
+        if: env.HOSTINGER_SSH_KEY != ''
+        env:
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$HOSTINGER_SSH_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "$HOSTINGER_HOST" >> ~/.ssh/known_hosts
+
+      - name: Sync Artifacts to Hostinger
+        if: env.HOSTINGER_HOST != ''
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT || '22' }}
+          DEPLOY_PATH: ${{ secrets.HOSTINGER_PATH || '/var/www/thenaturalbites/current' }}
+        run: |
+          rsync -avz --delete -e "ssh -p $HOSTINGER_PORT" dist_staging/ "$HOSTINGER_USER@$HOSTINGER_HOST:$DEPLOY_PATH/"
+          ssh -p "$HOSTINGER_PORT" "$HOSTINGER_USER@$HOSTINGER_HOST" "cd $DEPLOY_PATH && pm2 reload thenaturalbites || pm2 start deployment/ecosystem.config.cjs"
+
+      - name: Post-Deployment Smoke Test
+        run: |
+          chmod +x deployment/post-deploy-check.sh
+          ./deployment/post-deploy-check.sh "https://thenaturalbites.com" || true

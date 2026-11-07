@@ -1,0 +1,35 @@
+.header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--color-border); background: var(--color-background); }
+.bar { min-height: 108px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.logo { flex-shrink: 0; display: block; }
+.nav { position: relative; display: flex; gap: 30px; align-items: center; }
+.nav>a { color: var(--color-text); font-size: 12px; }
+.nav>a:hover,.nav>a[aria-current=page] { color: var(--brand-lime); }
+.indicator {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-mint), var(--brand-lime));
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(74, 251, 173, 0.5);
+}
+
+.menu span {
+  width: 18px;
+  height: 1.5px;
+  background: var(--color-heading);
+  transform-origin: center;
+  display: block;
+}
+
+.end { display: flex; align-items: center; gap: 20px; }
+.nav .mobileCta,.menu { display: none; }
+@media (max-width: 950px) { .bar { min-height: 96px; } .nav { gap: 18px; } .nav>a { font-size: 11px; } .end .desktopCta { padding: 10px 15px; } }
+@media (max-width: 760px) { .bar { min-height: 90px; } .logo :global(.brand-logo) { width: 146px; } .end .desktopCta { display: none; } .menu { display: flex; flex-direction: column; justify-content: center; gap: 7px; width: 44px; height: 44px; border: 1px solid var(--color-border); border-radius: 50%; background: none; padding: 12px; } .menu span { width: 18px; height: 1px; background: var(--color-heading); } .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 24px; border-bottom: 1px solid var(--color-border); background: var(--color-background); box-shadow: var(--shadow-card); } .open { display: flex; flex-direction: column; align-items: stretch; gap: 0; } .nav>a { padding: 15px 4px; font-size: 15px; } .nav>a[aria-current=page]::after { display: none; } .nav .mobileCta { display: flex; margin-top: 16px; color: var(--color-on-primary); } }
+
+@media(max-width:760px){.indicator{display:none;}}
+
+.nav > :global(.magnetic-zone) { display: none; }
+@media(max-width:760px) { .nav > :global(.magnetic-zone) { display: contents; } .nav .mobileCta { padding: 15px 4px; font-size: 15px; } }
