@@ -1,169 +1,127 @@
 "use client";
 
 import { motionAllowed } from "@/animations/MotionPreference";
-import { useRef } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { projects } from "@/lib/studio";
 import { MagneticButton } from "@/components/MagneticControl";
-import { gsap, ScrollTrigger, registerMotion } from "./gsap";
-import { useMotion } from "./useMotion";
 import { ProjectCard } from "./ProjectCard";
 
 export function HorizontalWork() {
   const scope = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
-  const pinTrigger = useRef<ScrollTrigger | null>(null);
-  const scrollTween = useRef<gsap.core.Tween | null>(null);
+  const targetIndex = useRef(0);
+  const [index, setIndex] = useState(0);
 
-  useMotion(scope, (element, { desktop, fine }) => {
-    if (!desktop || !fine) return;
-    registerMotion();
+  function positions() {
+    const wrapper = wrapperRef.current;
+    const cards = stripRef.current?.querySelectorAll<HTMLElement>("[data-gallery-index]");
+    if (!wrapper || !cards?.length) return [];
+    const maximum = Math.max(0, wrapper.scrollWidth - wrapper.clientWidth);
+    const first = cards[0].offsetLeft;
+    return Array.from(cards, (card) => Math.min(maximum, Math.max(0, card.offsetLeft - first)));
+  }
 
+  useEffect(() => {
     const wrapper = wrapperRef.current;
     const strip = stripRef.current;
     if (!wrapper || !strip) return;
+    let settleTimer: ReturnType<typeof setTimeout>;
 
-    let pinWrapWidth = strip.scrollWidth;
-    let horizontalScrollLength = Math.max(0, pinWrapWidth - window.innerWidth);
-
-    function refresh() {
-      if (!strip) return;
-      pinWrapWidth = strip.scrollWidth;
-      horizontalScrollLength = Math.max(0, pinWrapWidth - window.innerWidth);
+    function settled() {
+      const stops = positions();
+      if (!stops.length) return;
+      const maximum = stops[stops.length - 1];
+      const nearest = maximum > 0 && wrapper!.scrollLeft >= maximum - 2
+        ? stops.length - 1
+        : stops.reduce((best, stop, i) =>
+            Math.abs(stop - wrapper!.scrollLeft) < Math.abs(stops[best] - wrapper!.scrollLeft) ? i : best, 0);
+      targetIndex.current = nearest;
+      setIndex(nearest);
     }
 
-    refresh();
-
-    // Exact animation reproduction from GreenSock CodePen dydpJzY:
-    // Pinning and horizontal scrolling on .horiz-gallery-wrapper and .horiz-gallery-strip
-    const tween = gsap.to(strip, {
-      scrollTrigger: {
-        id: "horiz-gallery-scroll",
-        trigger: wrapper,
-        pin: wrapper,
-        start: "center center",
-        end: () => `+=${pinWrapWidth}`,
-        scrub: true,
-        invalidateOnRefresh: true,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          element.style.setProperty("--gallery-progress", String(self.progress));
-        },
-      },
-      x: () => -horizontalScrollLength,
-      ease: "none",
-    });
-
-    pinTrigger.current = tween.scrollTrigger ?? null;
-    ScrollTrigger.addEventListener("refreshInit", refresh);
-
-    function handleFocus(event: FocusEvent) {
-      if (!(event.target as HTMLElement).matches(":focus-visible")) return;
-      wrapper!.scrollLeft = 0;
-      const card = (event.target as HTMLElement).closest<HTMLElement>("[data-gallery-index]");
-      if (!card || !pinTrigger.current) return;
-      const i = Number(card.dataset.galleryIndex);
-      const progress = i / (projects.length - 1);
-      scrollTween.current = gsap.to(window, {
-        scrollTo: {
-          y: pinTrigger.current.start + progress * (pinTrigger.current.end - pinTrigger.current.start),
-          autoKill: true,
-        },
-        duration: 0.5,
-        ease: "power2.out",
-      });
+    function update() {
+      const maximum = Math.max(0, wrapper!.scrollWidth - wrapper!.clientWidth);
+      scope.current?.style.setProperty("--gallery-progress", String(maximum ? wrapper!.scrollLeft / maximum : 0));
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settled, 150);
     }
 
-    element.addEventListener("focusin", handleFocus);
+    function resized() {
+      const stops = positions();
+      wrapper!.scrollTo({ left: stops[targetIndex.current] ?? 0, behavior: "instant" });
+      update();
+    }
 
+    wrapper.addEventListener("scroll", update, { passive: true });
+    wrapper.addEventListener("scrollend", settled);
+    const observer = new ResizeObserver(resized);
+    observer.observe(wrapper);
+    observer.observe(strip);
+    update();
     return () => {
-      ScrollTrigger.removeEventListener("refreshInit", refresh);
-      element.removeEventListener("focusin", handleFocus);
-      pinTrigger.current = null;
-      scrollTween.current?.kill();
+      clearTimeout(settleTimer);
+      observer.disconnect();
+      wrapper.removeEventListener("scroll", update);
+      wrapper.removeEventListener("scrollend", settled);
     };
-  });
+  }, []);
 
-  function navigate(direction: number) {
+  function goTo(next: number) {
     const wrapper = wrapperRef.current;
-    if (!wrapper) return;
-    const trigger = pinTrigger.current;
-    if (trigger) {
-      const target = gsap.utils.clamp(0, 1, trigger.progress + direction / (projects.length - 1));
-      scrollTween.current = gsap.to(window, {
-        scrollTo: {
-          y: trigger.start + target * (trigger.end - trigger.start),
-          autoKill: true,
-        },
-        duration: 0.65,
-        ease: "power3.inOut",
-        overwrite: "auto",
-      });
-    } else {
-      wrapper.scrollBy({
-        left: direction * wrapper.clientWidth * 0.85,
-        behavior: !motionAllowed() ? "auto" : "smooth",
-      });
-    }
+    const stops = positions();
+    if (!wrapper || !stops.length) return;
+    const selected = Math.max(0, Math.min(stops.length - 1, next));
+    targetIndex.current = selected;
+    setIndex(selected);
+    wrapper.scrollTo({ left: stops[selected], behavior: motionAllowed() ? "smooth" : "instant" });
+  }
+
+  function handleKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const destinations: Record<string, number> = {
+      ArrowLeft: targetIndex.current - 1,
+      ArrowRight: targetIndex.current + 1,
+      Home: 0,
+      End: projects.length - 1,
+    };
+    if (!(event.key in destinations)) return;
+    event.preventDefault();
+    goTo(destinations[event.key]);
   }
 
   return (
-    <div ref={scope} className="horizontal-work horiz-gallery-section">
+    <div ref={scope} className="horizontal-work horiz-gallery-section" data-gallery-mode="native">
       <div className="container">
         <div className="horizontal-controls">
-          <p>
-            Marketing concepts <span>/ 01—04</span>
+          <p aria-live="polite" aria-atomic="true">
+            Marketing concepts <span>/ {String(index + 1).padStart(2, "0")}—{String(projects.length).padStart(2, "0")}</span>
           </p>
           <div>
-            <MagneticButton
-              type="button"
-              aria-label="Previous concept"
-              onClick={() => navigate(-1)}
-            >
-              <span className="arrow-left" aria-hidden="true">
-                ←
-              </span>
+            <MagneticButton type="button" aria-label="Previous concept" disabled={index === 0}
+              onClick={() => goTo(targetIndex.current - 1)}>
+              <span className="arrow-left" aria-hidden="true">←</span>
             </MagneticButton>
-            <MagneticButton
-              type="button"
-              aria-label="Next concept"
-              onClick={() => navigate(1)}
-            >
-              <span className="arrow-right" aria-hidden="true">
-                →
-              </span>
+            <MagneticButton type="button" aria-label="Next concept" disabled={index === projects.length - 1}
+              onClick={() => goTo(targetIndex.current + 1)}>
+              <span className="arrow-right" aria-hidden="true">→</span>
             </MagneticButton>
           </div>
         </div>
       </div>
-
       <div className="container-fluid">
-        <div
-          ref={wrapperRef}
-          className="horiz-gallery-wrapper horizontal-viewport"
-          tabIndex={0}
-          role="region"
-          aria-label="Digital marketing concepts gallery"
-        >
+        <div ref={wrapperRef} className="horiz-gallery-wrapper horizontal-viewport" tabIndex={0}
+          role="region" aria-roledescription="carousel" aria-label="Digital marketing concepts gallery" onKeyDown={handleKey}>
           <div ref={stripRef} className="horiz-gallery-strip horizontal-track">
-            {projects.map((project, index) => (
-              <div
-                key={project.id}
-                className="project-wrap horizontal-item"
-                data-gallery-index={index}
-              >
+            {projects.map((project, cardIndex) => (
+              <div key={project.id} className="project-wrap horizontal-item" data-gallery-index={cardIndex}>
                 <ProjectCard project={project} />
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      <div className="container">
-        <div className="horizontal-meter" aria-hidden="true">
-          <span />
-        </div>
-      </div>
+      <div className="container"><div className="horizontal-meter" aria-hidden="true"><span /></div></div>
     </div>
   );
 }
