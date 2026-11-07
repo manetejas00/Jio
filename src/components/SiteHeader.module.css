@@ -45,9 +45,14 @@
 /* ── LOGO REVEAL ── */
 .islandLogoCont {
   position: relative;
-  width: 0px;
+  flex: 1;
+  min-width: 0;
   height: 24px;
   pointer-events: none;
+}
+
+.island[data-open="true"] .islandLogoCont {
+  pointer-events: auto;
 }
 
 .islandLogoLink {
@@ -94,7 +99,7 @@
 
 /* ── MENU BUTTON ── */
 .menuBtn {
-  width: 100%;
+  width: 34px;
   height: 34px;
   margin: 0;
   padding: 0;

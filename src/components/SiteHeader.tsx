@@ -3,7 +3,6 @@
 import { useMotionPreference, motionAllowed } from "@/animations/MotionPreference";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { gsap } from "@/animations/gsap";
 import styles from "./SiteHeader.module.css";
@@ -33,6 +32,7 @@ export function SiteHeader() {
   const backdropRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const openRef = useRef(false);
 
   // Helper to compute responsive expanded width matching CodePen JoRMPLg
   const getExpandedWidth = useCallback(() => {
@@ -57,7 +57,7 @@ export function SiteHeader() {
     }
 
     if (timelineRef.current) {
-      timelineRef.current.kill();
+      timelineRef.current.revert();
       timelineRef.current = null;
     }
 
@@ -66,8 +66,7 @@ export function SiteHeader() {
 
     const tl = gsap.timeline({ paused: true });
 
-    tl.set(overlayRef.current, { pointerEvents: "auto" }, 0)
-      .to(
+    tl.to(
         islandRef.current,
         {
           width: expandedWidth,
@@ -134,12 +133,13 @@ export function SiteHeader() {
         },
         0
       )
-      .from(
+      .fromTo(
         panelRef.current,
+        { autoAlpha: 0, yPercent: -10, scale: 0.6 },
         {
-          autoAlpha: 0,
-          yPercent: -10,
-          scale: 0.6,
+          autoAlpha: 1,
+          yPercent: 0,
+          scale: 1,
           duration: 0.8,
           transformOrigin: "top center",
           ease: "back.out(2)",
@@ -147,11 +147,12 @@ export function SiteHeader() {
         },
         0.1
       )
-      .from(
+      .fromTo(
         links,
+        { opacity: 0, y: 6 },
         {
-          opacity: 0,
-          y: 6,
+          opacity: 1,
+          y: 0,
           duration: 0.32,
           ease: "power2.out",
           easeReverse: "power2.inOut",
@@ -163,83 +164,49 @@ export function SiteHeader() {
     timelineRef.current = tl;
   }, [getExpandedWidth]);
 
-  // Initialize and handle window resizing
+  // Keep one timeline across toggles; rebuilding on `open` cancels playback.
   useEffect(() => {
     initTimeline();
-
     const handleResize = () => {
-      if (!open) {
-        initTimeline();
-      } else if (islandRef.current) {
-        gsap.to(islandRef.current, {
-          width: getExpandedWidth(),
-          duration: 0.2,
-          ease: "power2.out",
-        });
-      }
+      initTimeline();
+      timelineRef.current?.progress(openRef.current ? 1 : 0).pause();
     };
-
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
-      timelineRef.current?.kill();
+      timelineRef.current?.revert();
       timelineRef.current = null;
-      document.body.style.overflow = "";
     };
-  }, [initTimeline, open, getExpandedWidth]);
+  }, [initTimeline]);
 
-  // Toggle open / close with GSAP timeline
-  const toggleMenu = () => {
-    if (!motionAllowed() || reduced) {
-      setOpen((prev) => !prev);
-      return;
-    }
-
-    if (!timelineRef.current) {
-      initTimeline();
-    }
-    const tl = timelineRef.current;
-    if (!tl) return;
-
-    if (!open) {
-      setOpen(true);
-      document.body.style.overflow = "hidden";
-      tl.timeScale(1).play();
-    } else {
-      setOpen(false);
-      document.body.style.overflow = "";
-      tl.eventCallback("onReverseComplete", () => {
-        if (overlayRef.current) {
-          gsap.set(overlayRef.current, { pointerEvents: "none" });
-        }
-      });
-      tl.timeScale(1.15).reverse();
-    }
-  };
-
-  // Close helper
-  const closeMenu = useCallback(() => {
-    if (!open) return;
-    setOpen(false);
-    document.body.style.overflow = "";
-
-    const tl = timelineRef.current;
-    if (tl) {
-      tl.eventCallback("onReverseComplete", () => {
-        if (overlayRef.current) {
-          gsap.set(overlayRef.current, { pointerEvents: "none" });
-        }
-      });
-      tl.timeScale(1.2).reverse();
-    }
-  }, [open]);
-
-  // Auto-close on route change
   useEffect(() => {
-    if (open) {
-      closeMenu();
+    openRef.current = open;
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+    gsap.set(overlayRef.current, { pointerEvents: open ? "auto" : "none" });
+    if (reduced || !motionAllowed()) {
+      timeline.progress(open ? 1 : 0).pause();
+    } else if (open) {
+      timeline.timeScale(1).play();
+    } else {
+      timeline.timeScale(1.15).reverse();
     }
-  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open, reduced]);
+
+  const toggleMenu = () => setOpen((previous) => !previous);
+  const closeMenu = useCallback(() => setOpen(false), []);
+
+  // Route changes can also come from browser history or links outside this menu.
+  useEffect(() => {
+    const frame = requestAnimationFrame(closeMenu);
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, closeMenu]);
 
   // Keyboard accessibility: Escape to close and Tab focus trap
   useEffect(() => {
@@ -280,7 +247,7 @@ export function SiteHeader() {
     <>
       {/* ── FLOATING ISLAND ── */}
       <aside className={styles.islandWrapper} aria-label="Quick Navigation">
-        <div ref={islandRef} className={styles.island}>
+        <div ref={islandRef} className={styles.island} data-open={open}>
           {/* Logo container revealed during expansion */}
           <div ref={logoContRef} className={styles.islandLogoCont}>
             <Link
@@ -363,7 +330,9 @@ export function SiteHeader() {
         ref={overlayRef}
         className={styles.menuOverlay}
         id="menu-overlay"
-        role="dialog"
+        role={open ? "dialog" : undefined}
+        aria-hidden={!open}
+        inert={!open}
         aria-modal={open}
         aria-label="Navigation menu"
       >
