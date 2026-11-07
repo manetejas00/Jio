@@ -3,18 +3,17 @@
 import { useMotionPreference, motionAllowed } from "@/animations/MotionPreference";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { MagneticButton, MagneticLink as Link } from "@/components/MagneticControl";
-import { gsap, ScrollTrigger } from "@/animations/gsap";
-import { useMotion } from "@/animations/useMotion";
-import { BrandLogo } from "./BrandLogo";
+import Image from "next/image";
+import Link from "next/link";
+import { gsap } from "@/animations/gsap";
 import styles from "./SiteHeader.module.css";
 
-const links = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Our work", href: "/work" },
-  { label: "Process", href: "/process" },
+const navItems = [
+  { label: "Home", href: "/", num: "01" },
+  { label: "About", href: "/about", num: "02" },
+  { label: "Services", href: "/services", num: "03" },
+  { label: "Our Work", href: "/work", num: "04" },
+  { label: "Process", href: "/process", num: "05" },
 ];
 
 export function SiteHeader() {
@@ -22,305 +21,399 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { reduced } = useMotionPreference();
 
-  const scope = useRef<HTMLElement>(null);
-  const navigation = useRef<HTMLElement>(null);
-  const menu = useRef<HTMLButtonElement>(null);
-  const menuTl = useRef<gsap.core.Timeline | null>(null);
-  const entered = useRef(false);
-  const headerTween = useRef<gsap.core.Tween | null>(null);
+  const islandRef = useRef<HTMLDivElement>(null);
+  const logoContRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const emblemRef = useRef<HTMLSpanElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const barTopRef = useRef<SVGLineElement>(null);
+  const barMidRef = useRef<SVGLineElement>(null);
+  const barBotRef = useRef<SVGLineElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
-  // Position the indicator to the currently active route item
-  const positionActiveIndicator = useCallback(() => {
-    const nav = navigation.current;
-    if (!nav) return;
-    const indicator = nav.querySelector<HTMLElement>("[data-nav-indicator]");
-    const current = nav.querySelector<HTMLElement>("a[aria-current='page']");
+  // Helper to compute responsive expanded width matching CodePen JoRMPLg
+  const getExpandedWidth = useCallback(() => {
+    if (typeof window === "undefined") return 400;
+    return Math.min(window.innerWidth * 0.92, 400);
+  }, []);
 
-    if (!indicator) return;
-
-    if (!current || getComputedStyle(nav).display === "none") {
-      gsap.to(indicator, { opacity: 0, duration: 0.25, overwrite: "auto" });
+  // Build the master GSAP animation timeline as in CodePen JoRMPLg
+  const initTimeline = useCallback(() => {
+    if (
+      !islandRef.current ||
+      !overlayRef.current ||
+      !panelRef.current ||
+      !barTopRef.current ||
+      !barMidRef.current ||
+      !barBotRef.current ||
+      !backdropRef.current ||
+      !logoRef.current ||
+      !emblemRef.current
+    ) {
       return;
     }
 
-    gsap.to(indicator, {
-      x: current.offsetLeft,
-      width: current.offsetWidth,
-      opacity: 1,
-      duration: 0.45,
-      ease: "power3.out",
-      overwrite: "auto",
-    });
-  }, []);
+    if (timelineRef.current) {
+      timelineRef.current.kill();
+      timelineRef.current = null;
+    }
 
-  // Header entrance, scroll behavior, and active tracking indicator
-  useMotion(
-    scope,
-    (element, { desktop, fine }) => {
-      if (!entered.current) {
-        gsap.from(element, { y: -18, opacity: 0, duration: 0.6, ease: "power3.out" });
-        entered.current = true;
-      }
+    const expandedWidth = getExpandedWidth();
+    const links = panelRef.current.querySelectorAll(`.${styles.menuLink}`);
 
-      positionActiveIndicator();
-      window.addEventListener("resize", positionActiveIndicator);
+    const tl = gsap.timeline({ paused: true });
 
-      const trigger =
-        desktop && fine
-          ? ScrollTrigger.create({
-              start: 0,
-              end: "max",
-              onUpdate: (self) => {
-                headerTween.current = gsap.to(element, {
-                  yPercent:
-                    self.scroll() < 150 || self.direction < 0 || element.contains(document.activeElement)
-                      ? 0
-                      : -105,
-                  duration: 0.35,
-                  ease: "power2.out",
-                  overwrite: "auto",
-                });
-              },
-            })
-          : null;
-
-      return () => {
-        window.removeEventListener("resize", positionActiveIndicator);
-        trigger?.kill();
-        headerTween.current?.kill();
-        gsap.set(element, { clearProps: "transform" });
-      };
-    },
-    pathname
-  );
-
-  // Dynamic link hover tracking for desktop
-  useEffect(() => {
-    const nav = navigation.current;
-    if (!nav || !motionAllowed() || reduced) return;
-
-    const indicator = nav.querySelector<HTMLElement>("[data-nav-indicator]");
-    const navLinks = nav.querySelectorAll<HTMLElement>("a");
-
-    const onLinkEnter = (e: MouseEvent | FocusEvent) => {
-      const link = (e.currentTarget as HTMLElement) || (e.target as HTMLElement);
-      if (!indicator || !link) return;
-
-      gsap.to(indicator, {
-        x: link.offsetLeft,
-        width: link.offsetWidth,
-        opacity: 1,
-        duration: 0.38,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-
-      gsap.to(link, {
-        y: -2,
-        duration: 0.22,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-    };
-
-    const onLinkLeave = (e: MouseEvent | FocusEvent) => {
-      const link = (e.currentTarget as HTMLElement) || (e.target as HTMLElement);
-      if (link) {
-        gsap.to(link, {
-          y: 0,
-          duration: 0.22,
+    tl.set(overlayRef.current, { pointerEvents: "auto" }, 0)
+      .to(
+        islandRef.current,
+        {
+          width: expandedWidth,
+          duration: 0.8,
+          ease: "back.out(2)",
+          easeReverse: "power2.out",
+        },
+        0
+      )
+      .to(
+        logoRef.current,
+        {
+          opacity: 1,
+          duration: 0.5,
           ease: "power2.out",
-          overwrite: "auto",
+          easeReverse: "power4.out",
+        },
+        0.1
+      )
+      .to(
+        emblemRef.current,
+        {
+          rotation: 180,
+          duration: 0.5,
+          ease: "back.out",
+          easeReverse: "power4.out",
+        },
+        0.12
+      )
+      .to(
+        barMidRef.current,
+        {
+          opacity: 0,
+          duration: 0.15,
+          ease: "power2.in",
+          easeReverse: "power2.out",
+        },
+        0
+      )
+      .to(
+        barTopRef.current,
+        {
+          attr: { x1: 3, y1: 3, x2: 13, y2: 13 },
+          duration: 0.28,
+          ease: "power3.inOut",
+        },
+        0
+      )
+      .to(
+        barBotRef.current,
+        {
+          attr: { x1: 13, y1: 3, x2: 3, y2: 13 },
+          duration: 0.28,
+          ease: "power3.inOut",
+        },
+        0
+      )
+      .to(
+        backdropRef.current,
+        {
+          opacity: 1,
+          duration: 0.3,
+          ease: "power2.out",
+        },
+        0
+      )
+      .from(
+        panelRef.current,
+        {
+          autoAlpha: 0,
+          yPercent: -10,
+          scale: 0.6,
+          duration: 0.8,
+          transformOrigin: "top center",
+          ease: "back.out(2)",
+          easeReverse: "power3.out",
+        },
+        0.1
+      )
+      .from(
+        links,
+        {
+          opacity: 0,
+          y: 6,
+          duration: 0.32,
+          ease: "power2.out",
+          easeReverse: "power2.inOut",
+          stagger: 0.05,
+        },
+        0.22
+      );
+
+    timelineRef.current = tl;
+  }, [getExpandedWidth]);
+
+  // Initialize and handle window resizing
+  useEffect(() => {
+    initTimeline();
+
+    const handleResize = () => {
+      if (!open) {
+        initTimeline();
+      } else if (islandRef.current) {
+        gsap.to(islandRef.current, {
+          width: getExpandedWidth(),
+          duration: 0.2,
+          ease: "power2.out",
         });
       }
     };
 
-    const onNavLeave = () => {
-      positionActiveIndicator();
-    };
-
-    navLinks.forEach((link) => {
-      link.addEventListener("mouseenter", onLinkEnter);
-      link.addEventListener("mouseleave", onLinkLeave);
-      link.addEventListener("focusin", onLinkEnter);
-      link.addEventListener("focusout", onLinkLeave);
-    });
-
-    nav.addEventListener("mouseleave", onNavLeave);
-
+    window.addEventListener("resize", handleResize);
     return () => {
-      navLinks.forEach((link) => {
-        link.removeEventListener("mouseenter", onLinkEnter);
-        link.removeEventListener("mouseleave", onLinkLeave);
-        link.removeEventListener("focusin", onLinkEnter);
-        link.removeEventListener("focusout", onLinkLeave);
-      });
-      nav.removeEventListener("mouseleave", onNavLeave);
+      window.removeEventListener("resize", handleResize);
+      timelineRef.current?.kill();
+      timelineRef.current = null;
+      document.body.style.overflow = "";
     };
-  }, [pathname, reduced, positionActiveIndicator]);
+  }, [initTimeline, open, getExpandedWidth]);
 
-  // CodePen raMQBVQ pattern: Reusable timeline clear & rebuild for mobile menu states
+  // Toggle open / close with GSAP timeline
   const toggleMenu = () => {
-    if (!motionAllowed() || typeof window === "undefined" || window.innerWidth > 760) {
+    if (!motionAllowed() || reduced) {
       setOpen((prev) => !prev);
       return;
     }
 
-    if (!menuTl.current) {
-      menuTl.current = gsap.timeline();
+    if (!timelineRef.current) {
+      initTimeline();
     }
-    const tl = menuTl.current;
-
-    // 1. Clear existing timeline before rebuilding state
-    tl.clear();
-
-    const spans = menu.current?.querySelectorAll("span");
-    const navEl = navigation.current;
+    const tl = timelineRef.current;
+    if (!tl) return;
 
     if (!open) {
-      // REBUILD: Entrance state
       setOpen(true);
-
-      if (spans && spans.length >= 2) {
-        tl.to(spans[0], { rotation: 45, y: 4, duration: 0.3, ease: "power2.out" }, 0).to(
-          spans[1],
-          { rotation: -45, y: -4, duration: 0.3, ease: "power2.out" },
-          0
-        );
-      }
-
-      if (navEl) {
-        tl.fromTo(
-          navEl,
-          { opacity: 0, y: -16 },
-          { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", clearProps: "transform,opacity" },
-          0.05
-        ).fromTo(
-          navEl.querySelectorAll("a"),
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.045, duration: 0.32, ease: "power3.out", clearProps: "transform,opacity" },
-          0.1
-        );
-      }
+      document.body.style.overflow = "hidden";
+      tl.timeScale(1).play();
     } else {
-      // REBUILD: Exit state
-      if (spans && spans.length >= 2) {
-        tl.to(spans[0], { rotation: 0, y: 0, duration: 0.24, ease: "power2.inOut" }, 0).to(
-          spans[1],
-          { rotation: 0, y: 0, duration: 0.24, ease: "power2.inOut" },
-          0
-        );
-      }
-
-      if (navEl) {
-        tl.to(navEl, {
-          opacity: 0,
-          y: -10,
-          duration: 0.2,
-          ease: "power2.in",
-          onComplete: () => {
-            setOpen(false);
-          },
-        });
-      } else {
-        setOpen(false);
-      }
-    }
-  };
-
-  const closeMenu = () => {
-    if (!open) return;
-    if (!motionAllowed() || typeof window === "undefined" || window.innerWidth > 760) {
       setOpen(false);
-      return;
-    }
-
-    if (!menuTl.current) {
-      menuTl.current = gsap.timeline();
-    }
-    const tl = menuTl.current;
-    tl.clear();
-
-    const spans = menu.current?.querySelectorAll("span");
-    const navEl = navigation.current;
-
-    if (spans && spans.length >= 2) {
-      tl.to(spans[0], { rotation: 0, y: 0, duration: 0.24, ease: "power2.inOut" }, 0).to(
-        spans[1],
-        { rotation: 0, y: 0, duration: 0.24, ease: "power2.inOut" },
-        0
-      );
-    }
-
-    if (navEl) {
-      tl.to(navEl, {
-        opacity: 0,
-        y: -10,
-        duration: 0.2,
-        ease: "power2.in",
-        onComplete: () => setOpen(false),
+      document.body.style.overflow = "";
+      tl.eventCallback("onReverseComplete", () => {
+        if (overlayRef.current) {
+          gsap.set(overlayRef.current, { pointerEvents: "none" });
+        }
       });
-    } else {
-      setOpen(false);
+      tl.timeScale(1.15).reverse();
     }
   };
+
+  // Close helper
+  const closeMenu = useCallback(() => {
+    if (!open) return;
+    setOpen(false);
+    document.body.style.overflow = "";
+
+    const tl = timelineRef.current;
+    if (tl) {
+      tl.eventCallback("onReverseComplete", () => {
+        if (overlayRef.current) {
+          gsap.set(overlayRef.current, { pointerEvents: "none" });
+        }
+      });
+      tl.timeScale(1.2).reverse();
+    }
+  }, [open]);
+
+  // Auto-close on route change
+  useEffect(() => {
+    if (open) {
+      closeMenu();
+    }
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keyboard accessibility: Escape to close and Tab focus trap
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) {
+        closeMenu();
+        menuBtnRef.current?.focus();
+      }
+    };
+
+    const handleFocusTrap = (e: KeyboardEvent) => {
+      if (!open || e.key !== "Tab" || !panelRef.current) return;
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(`.${styles.menuLink}[tabindex="0"]`)
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleFocusTrap);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleFocusTrap);
+    };
+  }, [open, closeMenu]);
 
   return (
-    <header
-      ref={scope}
-      className={styles.header}
-      onFocusCapture={() => {
-        headerTween.current = gsap.to(scope.current, { yPercent: 0, duration: 0.2, overwrite: "auto" });
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          closeMenu();
-          menu.current?.focus();
-        }
-      }}
-    >
-      <div className={`container ${styles.bar}`}>
-        <Link className={styles.logo} href="/" aria-label="JIO Marketing home" onClick={closeMenu}>
-          <BrandLogo preload />
-        </Link>
-        <nav
-          ref={navigation}
-          id="primary-navigation"
-          aria-label="Primary"
-          className={open ? `${styles.nav} ${styles.open}` : styles.nav}
-        >
-          {links.map((link) => (
+    <>
+      {/* ── FLOATING ISLAND ── */}
+      <aside className={styles.islandWrapper} aria-label="Quick Navigation">
+        <div ref={islandRef} className={styles.island}>
+          {/* Logo container revealed during expansion */}
+          <div ref={logoContRef} className={styles.islandLogoCont}>
             <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
+              href="/"
+              className={styles.islandLogoLink}
               onClick={closeMenu}
+              tabIndex={open ? 0 : -1}
+              aria-label="JIO Marketing Home"
             >
-              {link.label}
+              <div ref={logoRef} className={styles.islandLogo}>
+                <span ref={emblemRef} className={styles.emblemIcon} aria-hidden="true">
+                  ✳
+                </span>
+                <span className={styles.brandTitle}>JIO MARKETING</span>
+              </div>
             </Link>
-          ))}
-          <span className={styles.indicator} data-nav-indicator aria-hidden="true" />
-          <Link className={`button ${styles.mobileCta}`} href="/contact" onClick={closeMenu}>
-            Let’s talk <span className="arrow" aria-hidden="true">↗</span>
-          </Link>
-        </nav>
-        <div className={styles.end}>
-          <Link href="/contact" className={`button ${styles.desktopCta}`}>
-            Let’s talk <span className="arrow" aria-hidden="true">↗</span>
-          </Link>
-          <MagneticButton
-            ref={menu}
-            className={styles.menu}
-            aria-label={open ? "Close menu" : "Open menu"}
+          </div>
+
+          {/* Morphing hamburger button */}
+          <button
+            ref={menuBtnRef}
+            className={styles.menuBtn}
+            id="menuToggle"
+            type="button"
             aria-expanded={open}
-            aria-controls="primary-navigation"
+            aria-controls="menu-overlay"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             onClick={toggleMenu}
           >
-            <span />
-            <span />
-          </MagneticButton>
+            <div className={styles.buttonCont}>
+              <svg
+                className={styles.menuIcon}
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line
+                  ref={barTopRef}
+                  className={`${styles.bar} ${styles.barTop}`}
+                  x1="2"
+                  y1="5"
+                  x2="14"
+                  y2="5"
+                  stroke="#BBBAA6"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  ref={barMidRef}
+                  className={`${styles.bar} ${styles.barMid}`}
+                  x1="2"
+                  y1="8"
+                  x2="14"
+                  y2="8"
+                  stroke="#BBBAA6"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <line
+                  ref={barBotRef}
+                  className={`${styles.bar} ${styles.barBot}`}
+                  x1="2"
+                  y1="11"
+                  x2="14"
+                  y2="11"
+                  stroke="#BBBAA6"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+          </button>
+        </div>
+      </aside>
+
+      {/* ── OVERLAY & BACKDROP ── */}
+      <div
+        ref={overlayRef}
+        className={styles.menuOverlay}
+        id="menu-overlay"
+        role="dialog"
+        aria-modal={open}
+        aria-label="Navigation menu"
+      >
+        <div
+          ref={backdropRef}
+          className={styles.menuBackdrop}
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+
+        {/* ── DROPDOWN PANEL ── */}
+        <div ref={panelRef} className={styles.menuPanel}>
+          <nav aria-label="Main Navigation">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                className={styles.menuLink}
+                href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
+                onClick={closeMenu}
+                tabIndex={open ? 0 : -1}
+              >
+                <span className={styles.linkText}>
+                  {item.label}
+                  {pathname === item.href && (
+                    <span className={styles.activeDot} aria-hidden="true">
+                      ●
+                    </span>
+                  )}
+                </span>
+                <span className={styles.linkNum}>{item.num}</span>
+              </Link>
+            ))}
+
+            {/* Preserved Start a conversation CTA row */}
+            <Link
+              className={`${styles.menuLink} ${styles.menuCta}`}
+              href="/contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
+              onClick={closeMenu}
+              tabIndex={open ? 0 : -1}
+            >
+              <span className={styles.linkText}>
+                Start a conversation <span className="arrow" aria-hidden="true">↗</span>
+              </span>
+              <span className={styles.linkNum}>06</span>
+            </Link>
+          </nav>
         </div>
       </div>
-    </header>
+    </>
   );
 }
