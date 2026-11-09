@@ -1,3 +1,4 @@
+export const metadata = {robots: {index: false, follow: true}};
 import type { ReactNode } from "react";
 import { AccountFrame } from "./AccountFrame";
 import styles from "./account.module.css";

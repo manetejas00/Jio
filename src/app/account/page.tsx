@@ -1,10 +1,8 @@
+import { pageMetadata } from "@/lib/site";
 import { PageMotion } from "@/animations/PageMotion";
 import { ProfilePanel } from "./ProfilePanel";
 
-export const metadata = {
-  title: "Client Profile",
-  description: "Your JIO Marketing client profile.",
-};
+export const metadata = pageMetadata("/account");
 
 export default function ProfilePage() {
   return <PageMotion><ProfilePanel /></PageMotion>;

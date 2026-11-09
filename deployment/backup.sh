@@ -5,8 +5,8 @@
 # ==============================================================================
 set -euo pipefail
 
-BACKUP_DIR="${BACKUP_DIR:-/var/www/thenaturalbites/backups}"
-APP_DIR="${APP_DIR:-/var/www/thenaturalbites/current}"
+BACKUP_DIR="${BACKUP_DIR:-/var/www/jiomarketing/backups}"
+APP_DIR="${APP_DIR:-/var/www/jiomarketing/current}"
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 ARCHIVE_NAME="backup_${TIMESTAMP}.tar.gz"
 

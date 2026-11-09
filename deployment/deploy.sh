@@ -15,11 +15,11 @@ NC='\033[0m'
 HOSTINGER_HOST="${HOSTINGER_HOST:-}"
 HOSTINGER_USER="${HOSTINGER_USER:-}"
 HOSTINGER_PORT="${HOSTINGER_PORT:-22}"
-DEPLOY_PATH="${DEPLOY_PATH:-/var/www/thenaturalbites/current}"
-PRODUCTION_URL="${PRODUCTION_URL:-https://thenaturalbites.com}"
+DEPLOY_PATH="${DEPLOY_PATH:-/var/www/jiomarketing/current}"
+PRODUCTION_URL="${PRODUCTION_URL:-https://jiomarketing.in}"
 
 echo -e "${BLUE}=================================================================${NC}"
-echo -e "${BLUE}       HOSTINGER PRODUCTION DEPLOYMENT: thenaturalbites.com      ${NC}"
+echo -e "${BLUE}       HOSTINGER PRODUCTION DEPLOYMENT: jiomarketing.in      ${NC}"
 echo -e "${BLUE}=================================================================${NC}"
 
 # Step 1: Pre-deployment checks
@@ -28,12 +28,12 @@ echo -e "\n${YELLOW}[Step 1/6] Running pre-deployment build verification...${NC}
 
 # Step 2: Assemble production deployment package
 echo -e "\n${YELLOW}[Step 2/6] Packaging Next.js standalone artifacts...${NC}"
-DIST_STAGING="/tmp/thenaturalbites_deploy_staging"
+DIST_STAGING="/tmp/jiomarketing_deploy_staging"
 rm -rf "$DIST_STAGING"
 mkdir -p "$DIST_STAGING"
 
 echo "→ Copying standalone server..."
-cp -R .next/standalone/* "$DIST_STAGING/"
+cp -R .next/standalone/. "$DIST_STAGING/"
 
 echo "→ Embedding static asset bundles (.next/static)..."
 mkdir -p "$DIST_STAGING/.next/static"
@@ -71,10 +71,10 @@ fi
 
 # Step 4: Server Connectivity and Remote Backup
 echo -e "\n${YELLOW}[Step 4/6] Connecting to Hostinger (${HOSTINGER_USER}@${HOSTINGER_HOST}:${HOSTINGER_PORT})...${NC}"
-ssh -p "$HOSTINGER_PORT" "${HOSTINGER_USER}@${HOSTINGER_HOST}" "mkdir -p ${DEPLOY_PATH} /var/www/thenaturalbites/logs /var/www/thenaturalbites/backups"
+ssh -p "$HOSTINGER_PORT" "${HOSTINGER_USER}@${HOSTINGER_HOST}" "mkdir -p ${DEPLOY_PATH} /var/www/jiomarketing/logs /var/www/jiomarketing/backups"
 
 echo "→ Creating remote pre-deployment backup..."
-ssh -p "$HOSTINGER_PORT" "${HOSTINGER_USER}@${HOSTINGER_HOST}" "if [ -d '${DEPLOY_PATH}/.next' ]; then tar -czf /var/www/thenaturalbites/backups/backup_\$(date +%Y%m%d_%H%M%S).tar.gz -C '${DEPLOY_PATH}' .; fi"
+ssh -p "$HOSTINGER_PORT" "${HOSTINGER_USER}@${HOSTINGER_HOST}" "if [ -d '${DEPLOY_PATH}/.next' ]; then tar -czf /var/www/jiomarketing/backups/backup_\$(date +%Y%m%d_%H%M%S).tar.gz -C '${DEPLOY_PATH}' .; fi"
 
 # Step 5: Transfer files via rsync
 echo -e "\n${YELLOW}[Step 5/6] Syncing application payload to ${DEPLOY_PATH}...${NC}"
@@ -82,7 +82,7 @@ rsync -avz --delete -e "ssh -p ${HOSTINGER_PORT}" "$DIST_STAGING/" "${HOSTINGER_
 
 # Step 6: Reload PM2 and run smoke tests
 echo -e "\n${YELLOW}[Step 6/6] Reloading application on Hostinger and running health checks...${NC}"
-ssh -p "$HOSTINGER_PORT" "${HOSTINGER_USER}@${HOSTINGER_HOST}" "cd ${DEPLOY_PATH} && pm2 reload thenaturalbites || pm2 start deployment/ecosystem.config.cjs"
+ssh -p "$HOSTINGER_PORT" "${HOSTINGER_USER}@${HOSTINGER_HOST}" "cd ${DEPLOY_PATH} && pm2 reload jiomarketing || pm2 start deployment/ecosystem.config.cjs"
 
 echo -e "\n→ Running post-deployment health check..."
 ./deployment/post-deploy-check.sh "$PRODUCTION_URL"

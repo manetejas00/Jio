@@ -1,6 +1,9 @@
 "use client";
 import { useRef,type ReactNode } from "react";
 import { gsap } from "./gsap";
+import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+gsap.registerPlugin(MorphSVGPlugin, MotionPathPlugin);
 import { useMotion } from "./useMotion";
 export function HeroScene({children,className}:{children:ReactNode;className:string}){const scope=useRef<HTMLDivElement>(null);useMotion(scope,(element,{desktop,fine})=>{
  const plane=element.querySelector(".hero-depth"),shape=element.querySelector(".hero-morph"),path=element.querySelector(".hero-orbit-path"),dot=element.querySelector(".hero-path-dot");

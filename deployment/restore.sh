@@ -5,8 +5,8 @@
 # ==============================================================================
 set -euo pipefail
 
-BACKUP_DIR="${BACKUP_DIR:-/var/www/thenaturalbites/backups}"
-APP_DIR="${APP_DIR:-/var/www/thenaturalbites/current}"
+BACKUP_DIR="${BACKUP_DIR:-/var/www/jiomarketing/backups}"
+APP_DIR="${APP_DIR:-/var/www/jiomarketing/current}"
 RESTORE_FILE="${1:-}"
 
 if [ -z "$RESTORE_FILE" ]; then
@@ -33,7 +33,7 @@ tar -xzf "${RESTORE_FILE}" -C "${APP_DIR}"
 
 echo "→ Reloading PM2 process..."
 if command -v pm2 >/dev/null 2>&1; then
-  pm2 reload thenaturalbites || pm2 start /var/www/thenaturalbites/current/deployment/ecosystem.config.cjs
+  pm2 reload jiomarketing || pm2 start /var/www/jiomarketing/current/deployment/ecosystem.config.cjs
 fi
 
 echo "✓ Restore completed successfully!"

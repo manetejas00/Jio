@@ -12,5 +12,5 @@ export function MotionMedia({src,alt,className="",sizes="100vw",variant="curtain
   const depth=element.querySelector(".media-depth");
   gsap.fromTo(depth,{yPercent:-3,scale:1.1},{yPercent:desktop&&fine?5:1.5,scale:1.04,ease:"none",scrollTrigger:{trigger:element,start:"top bottom",end:"bottom top",scrub:.8}});
  },src);
- return <div ref={scope} className={`image-frame motion-media ${className}`}><div className="media-depth"><Image src={src} alt={alt} fill sizes={sizes} preload={preload}/></div>{label&&<span className="work-label">{label}</span>}</div>;
+ return <div ref={scope} className={`image-frame motion-media ${className}`}><div className="media-depth"><Image src={src} alt={alt} width={1200} height={900} style={{position:"absolute",inset:0,width:"100%",height:"100%"}} sizes={sizes} preload={preload}/></div>{label&&<span className="work-label">{label}</span>}</div>;
 }

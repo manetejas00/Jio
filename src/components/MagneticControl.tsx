@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ComponentPropsWithRef, type Ref, type RefObject } from "react";
-import NextLink from "next/link";
+import { ModalLink as NextLink } from "@/components/modals/ModalLink";
 import { useRouter } from "next/navigation";
 import { exitRoute } from "@/animations/RouteMotion";
 

@@ -58,7 +58,7 @@ const retainedProjects = [
     image: "/detail/marketing-dashboard.jpg",
     alt: "Illustrative marketing dashboard; not client performance data",
     description: "An illustrative website content and enquiry planning study",
-    href: "/detail",
+    href: "/work#concept=website",
   },
   {
     id: "seo",
@@ -67,7 +67,7 @@ const retainedProjects = [
     image: "/detail/seo-website.jpg",
     alt: "Search engine visibility and website structure concept",
     description: "An illustrative search and technical SEO planning study",
-    href: "/detail?study=seo",
+    href: "/work#concept=seo",
   },
   {
     id: "advertising",
@@ -76,7 +76,7 @@ const retainedProjects = [
     image: "/detail/digital-advertising.jpg",
     alt: "Illustrative paid advertising image; not client campaign results",
     description: "An illustrative paid campaign and audience planning study",
-    href: "/detail?study=advertising",
+    href: "/work#concept=advertising",
   },
   {
     id: "social",
@@ -85,7 +85,7 @@ const retainedProjects = [
     image: "/detail/social-content.jpg",
     alt: "Social media content planning and engagement strategy concept",
     description: "An illustrative social content and community planning study",
-    href: "/detail?study=social",
+    href: "/work#concept=social",
   },
 ];
 

@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/lib/site";
 import { PageMotion } from "@/animations/PageMotion";
 import { MotionHeading } from "@/animations/MotionHeading";
 import styles from "../account.module.css";
 
-export const metadata = {
-  title: "Saved Resources",
-  description: "Your saved JIO Marketing resources and toolkits.",
-};
+export const metadata = pageMetadata("/account/wishlist");
 
 export default function WishlistPage() {
   return (

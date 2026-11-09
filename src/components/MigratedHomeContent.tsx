@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { ModalLink as Link } from "@/components/modals/ModalLink";
 import { LogoFilm } from "./LogoFilm";
 import { ServiceCards } from "./Studio";
 import { StudioNumbers } from "@/animations/StudioNumbers";
@@ -20,7 +20,7 @@ export function HomeOverview() {
   </section>;
 }
 export function HomeServiceCatalogue() {
-  return <div><div className={styles.sectionIntro}><div><span className={styles.label}>Comprehensive digital services</span><h2>Tailored solutions for<br/>your business goals.</h2></div><Link className={styles.secondary} href="/services">View all services <span aria-hidden="true">↗</span></Link></div><ServiceCards items={referenceServices}/></div>;
+  return <div><div className={styles.sectionIntro}><div><span className={styles.label}>Comprehensive digital services</span><h2>Tailored solutions for<br/>your business goals.</h2></div><Link className={styles.secondary} href="/services">View all services <span aria-hidden="true">↗</span></Link></div><ServiceCards items={referenceServices} catalogue="reference"/></div>;
 }
 export function HomeConcepts() {
   return <section className={styles.services} id="work" aria-labelledby="concepts-title"><div className={styles.sectionTop}><span className={styles.label}>Our work &amp; concepts</span><span>Illustrative marketing concepts</span></div><div className={styles.sectionIntro}><h2 id="concepts-title">Marketing strategies in practice.</h2><p>Concept studies and marketing frameworks showcasing how SEO, targeted ads, content, and website optimization drive digital success.</p></div><p>These are illustrative concepts, not commissioned client projects or evidence of campaign results.</p><HorizontalWork/><div className={styles.sectionTop}><span>Clear strategy. Purposeful content. Measurable impact.</span><Link href="/work" className={styles.secondary}>View all concepts <span aria-hidden="true">↗</span></Link></div></section>;

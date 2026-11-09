@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
+import { ModalLink as Link } from "@/components/modals/ModalLink";
 import styles from "./SiteHeader.module.css";
 
 const navItems = [

@@ -43,3 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 /work/
+
+# Local audit tooling bytecode
+/scripts/__pycache__/
+/tests/__pycache__/

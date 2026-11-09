@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { ModalLink as Link } from "@/components/modals/ModalLink";
 import { MotionPreferenceControl } from "@/animations/MotionPreference";
 import { BrandLogo } from "./BrandLogo";
 import styles from "./FlowFooter.module.css";

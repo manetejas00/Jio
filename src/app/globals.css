@@ -1,5 +1,8 @@
 @import './tokens.css';
 @import './motion.css';
+/* The existing Onest typeface is hosted locally; family, weights and glyphs are preserved. */
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/onest-400.woff2') format('woff2'); }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/onest-500.woff2') format('woff2'); }
 * { box-sizing: border-box; }
 html { scroll-behavior: auto; scroll-padding-top: 120px; }
 body { margin: 0; background: var(--color-background); color: var(--color-text); font: 15px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }
@@ -655,3 +658,6 @@ html { background: #04050c; }
 .button:hover { background: #e0e8ff; }
 .button-secondary { background: transparent; color: #eef0f6; }
 .button-secondary:hover { background: #141820; }
+
+/* Native service tabs retain the existing list layout and inherited active colors. */
+.lateral-nav-button { display:flex; align-items:center; gap:inherit; width:100%; border:0; padding:0; background:transparent; color:inherit; text-align:left; font:inherit; }

@@ -6,9 +6,12 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: production_deployment
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate-and-build:
@@ -21,7 +24,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: ".nvmrc"
           cache: "npm"
 
       - name: Install Dependencies
@@ -35,7 +38,7 @@ jobs:
       - name: Prepare Deployment Artifacts
         run: |
           mkdir -p dist_staging
-          cp -R .next/standalone/* dist_staging/
+          cp -R .next/standalone/. dist_staging/
           mkdir -p dist_staging/.next/static
           cp -R .next/static/* dist_staging/.next/static/
           mkdir -p dist_staging/public
@@ -46,15 +49,23 @@ jobs:
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: thenaturalbites-production-build
-          path: dist_staging/
+          name: jiomarketing-production-build
+          path: |
+            dist_staging/
+            !dist_staging/.env*
           retention-days: 2
+          include-hidden-files: true
 
   deploy-to-hostinger:
     name: Deploy to Hostinger
     needs: validate-and-build
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    env:
+      HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+      HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+      HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT || '22' }}
+      DEPLOY_PATH: ${{ secrets.HOSTINGER_PATH || '/var/www/jiomarketing/current' }}
     steps:
       - name: Checkout Repository for Scripts
         uses: actions/checkout@v4
@@ -62,33 +73,37 @@ jobs:
       - name: Download Build Artifacts
         uses: actions/download-artifact@v4
         with:
-          name: thenaturalbites-production-build
+          name: jiomarketing-production-build
           path: dist_staging/
 
       - name: Set up SSH Key for Hostinger
-        if: env.HOSTINGER_SSH_KEY != ''
         env:
           HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
           HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
           HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
         run: |
+          test -n "$HOSTINGER_HOST" && test -n "$HOSTINGER_USER" || { echo "Configure the Hostinger target before deployment"; exit 1; }
+          test -n "$HOSTINGER_SSH_KEY" || { echo "Configure HOSTINGER_SSH_KEY before deployment"; exit 1; }
           mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
           echo "$HOSTINGER_SSH_KEY" | tr -d '\r' > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H "$HOSTINGER_HOST" >> ~/.ssh/known_hosts
+          test -n "$HOSTINGER_KNOWN_HOSTS" || { echo "Provide independently verified SSH host keys in HOSTINGER_KNOWN_HOSTS"; exit 1; }
+          printf '%s\n' "$HOSTINGER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
 
       - name: Sync Artifacts to Hostinger
-        if: env.HOSTINGER_HOST != ''
         env:
           HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
           HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
           HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT || '22' }}
-          DEPLOY_PATH: ${{ secrets.HOSTINGER_PATH || '/var/www/thenaturalbites/current' }}
+          DEPLOY_PATH: ${{ secrets.HOSTINGER_PATH || '/var/www/jiomarketing/current' }}
         run: |
           rsync -avz --delete -e "ssh -p $HOSTINGER_PORT" dist_staging/ "$HOSTINGER_USER@$HOSTINGER_HOST:$DEPLOY_PATH/"
-          ssh -p "$HOSTINGER_PORT" "$HOSTINGER_USER@$HOSTINGER_HOST" "cd $DEPLOY_PATH && pm2 reload thenaturalbites || pm2 start deployment/ecosystem.config.cjs"
+          ssh -p "$HOSTINGER_PORT" "$HOSTINGER_USER@$HOSTINGER_HOST" "cd $DEPLOY_PATH && pm2 reload jiomarketing || pm2 start deployment/ecosystem.config.cjs"
 
       - name: Post-Deployment Smoke Test
         run: |
           chmod +x deployment/post-deploy-check.sh
-          ./deployment/post-deploy-check.sh "https://thenaturalbites.com" || true
+          ./deployment/post-deploy-check.sh "https://jiomarketing.in"

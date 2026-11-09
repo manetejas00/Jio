@@ -18,12 +18,16 @@ echo -e "${BLUE}================================================================
 NODE_VERSION=$(node -v)
 echo -e "✓ Node.js version: ${GREEN}${NODE_VERSION}${NC}"
 NODE_MAJOR=$(node -v | cut -d'.' -f1 | tr -d 'v')
-if [ "$NODE_MAJOR" -lt 18 ]; then
-  echo -e "${RED}ERROR: Node.js 18+ is required. Found: ${NODE_VERSION}${NC}"
+if [ "$NODE_MAJOR" -lt 24 ]; then
+  echo -e "${RED}ERROR: Node.js 24+ is required. Found: ${NODE_VERSION}${NC}"
   exit 1
 fi
 
-# 2. Check TypeScript compilation
+# 2. Required lint check
+npm run lint
+npm test
+
+# Check TypeScript compilation
 echo -e "→ Checking TypeScript types..."
 if npx tsc --noEmit; then
   echo -e "✓ TypeScript type check: ${GREEN}PASSED${NC}"

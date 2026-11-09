@@ -59,7 +59,7 @@ export const referenceProjects = [
     image: "/detail/marketing-dashboard.jpg",
     alt: "Modern digital marketing dashboard and website marketing strategy",
     description: "Website marketing & digital experience concept study",
-    href: "/detail",
+    href: "/work#concept=website",
   },
   {
     id: "seo",
@@ -68,7 +68,7 @@ export const referenceProjects = [
     image: "/detail/seo-website.jpg",
     alt: "Search engine visibility and website structure concept",
     description: "Organic search & technical SEO concept study",
-    href: "/detail?study=seo",
+    href: "/work#concept=seo",
   },
   {
     id: "advertising",
@@ -77,7 +77,7 @@ export const referenceProjects = [
     image: "/detail/digital-advertising.jpg",
     alt: "Targeted digital advertising and campaign performance setup",
     description: "Paid media & audience targeting concept study",
-    href: "/detail?study=advertising",
+    href: "/work#concept=advertising",
   },
   {
     id: "social",
@@ -86,7 +86,7 @@ export const referenceProjects = [
     image: "/detail/social-content.jpg",
     alt: "Social media content planning and engagement strategy concept",
     description: "Community engagement & content strategy concept study",
-    href: "/detail?study=social",
+    href: "/work#concept=social",
   },
 ];
 

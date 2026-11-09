@@ -1,18 +1,18 @@
+import { MarketingAnswers } from "@/components/MarketingAnswers";
+import { serviceAnswers } from "@/lib/answers";
+import { StructuredData } from "@/components/StructuredData";
+import { pageMetadata } from "@/lib/site";
 import { PageMotion } from "@/animations/PageMotion";
 import { MotionHeading } from "@/animations/MotionHeading";
 import { referenceFAQs } from "@/lib/referenceContent";
 import { ServiceCards, CTA } from "@/components/Studio";
 import { LateralPinServices } from "./LateralPinServices";
 
-export const metadata = {
-  title: "Digital Marketing Services",
-  description:
-    "Explore JIO Marketing services: social media management, content and branding, Facebook and Instagram Meta Ads, creator collaborations, performance marketing, and SEO and website marketing.",
-};
+export const metadata = pageMetadata("/services");
 
 export default function Services() {
   return (
-    <PageMotion>
+    <PageMotion><StructuredData path="/services"/>
       <section className="container page-intro">
         <p className="eyebrow">Digital marketing capabilities</p>
         <MotionHeading as="h1">
@@ -72,6 +72,7 @@ export default function Services() {
           {referenceFAQs.services.filter((_,index)=>index===1||index===2).map(([question,answer])=><details className="faq" key={question}><summary>{question}</summary><p>{answer}</p></details>)}
         </div>
       </section>
+      <MarketingAnswers items={serviceAnswers}/>
       <CTA />
     </PageMotion>
   );

@@ -1,11 +1,9 @@
+import { pageMetadata } from "@/lib/site";
 import { PageMotion } from "@/animations/PageMotion";
 import { MotionHeading } from "@/animations/MotionHeading";
 import styles from "../account.module.css";
 
-export const metadata = {
-  title: "Security Settings",
-  description: "Security settings for your JIO Marketing client account.",
-};
+export const metadata = pageMetadata("/account/password");
 
 export default function ChangePasswordPage() {
   return (

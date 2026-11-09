@@ -169,6 +169,7 @@ export function LateralPinServices() {
   }, []);
 
   const handleItemClick = (index: number) => {
+    setActiveIndex(index);
     const st = ScrollTrigger.getById("lateral-services-pin");
     if (st) {
       const progress = index / (services.length - 1);
@@ -190,27 +191,22 @@ export function LateralPinServices() {
           <div className="lateral-track">
             <div ref={fillRef} className="lateral-fill" />
           </div>
-          <ul ref={listRef} className="lateral-list" role="tablist">
+          <ul ref={listRef} className="lateral-list" role="tablist" aria-label="Explore services" aria-orientation="vertical">
             {services.map((s, idx) => {
               const isActive = activeIndex === idx;
               return (
-                <li
-                  key={s.id}
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={s.id}
-                  tabIndex={0}
-                  className={`lateral-item ${isActive ? "is-active" : ""}`}
-                  onClick={() => handleItemClick(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleItemClick(idx);
-                    }
-                  }}
-                >
-                  <span className="lateral-item-num">/{s.number}</span>
-                  <span className="lateral-item-title">{s.title}</span>
+                <li key={s.id} role="presentation" className={`lateral-item ${isActive ? "is-active" : ""}`}>
+                  <button type="button" className="lateral-nav-button" role="tab" id={`lateral-tab-${s.id}`}
+                    aria-selected={isActive} aria-controls={`lateral-panel-${s.id}`} tabIndex={isActive ? 0 : -1}
+                    onClick={() => handleItemClick(idx)} onKeyDown={event => {
+                      const keys: Record<string, number> = {ArrowDown: (idx + 1) % services.length, ArrowUp: (idx - 1 + services.length) % services.length, Home: 0, End: services.length - 1};
+                      const next = keys[event.key];
+                      if (next === undefined) return;
+                      event.preventDefault(); handleItemClick(next);
+                      document.getElementById(`lateral-tab-${services[next].id}`)?.focus();
+                    }}>
+                    <span className="lateral-item-num">/{s.number}</span><span className="lateral-item-title">{s.title}</span>
+                  </button>
                 </li>
               );
             })}
@@ -231,6 +227,8 @@ export function LateralPinServices() {
               <div
                 key={s.id}
                 className={`lateral-slide ${isActive ? "is-active" : ""}`}
+                id={`lateral-panel-${s.id}`}
+                aria-labelledby={`lateral-tab-${s.id}`}
                 role="tabpanel"
                 aria-hidden={desktop && !isActive}
               >
@@ -250,6 +248,7 @@ export function LateralPinServices() {
                       ))}
                     </ul>
                     <div style={{ marginTop: "auto" }}>
+                      <Link className="text-link" href={`/services#service=${s.id}`}>Explore service details <Arrow /></Link><br />
                       <Link
                         className="text-link"
                         href={`/contact?service=${s.id}`}
