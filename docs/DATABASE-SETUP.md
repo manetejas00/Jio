@@ -15,3 +15,15 @@ Requests use bounded JSON, parameterized SQL, origin checks, server validation a
 Use a dedicated database account; after migration it only needs SELECT/INSERT/UPDATE on enquiries and SELECT/INSERT/UPDATE/DELETE on request_limits. Configure Hostinger database backups and the owner's retention policy before launch.
 
 Verified locally: production build, TypeScript, lint, 3 JavaScript tests, 4 Python tests and 7 HTTP checks (admin page, unauthenticated data access and origin protection). Verified on Hostinger: dedicated database/user, enquiries and request_limits tables, and environment settings. Still required: application deployment, runtime-to-MySQL connectivity (including a specific trusted runtime IP allowlist if required), and an end-to-end persisted submission. Hostinger Node apps must use DB_HOST=127.0.0.1 for same-server MySQL; srv1667.hstgr.io is only the remote-access endpoint. See https://www.hostinger.com/support/connecting-a-hostinger-mysql-database-to-a-node-js-application/. The local environment has been corrected. Updating the hosted DB_HOST and rerunning the persistence test remain pending because the hosting browser went offline. No wildcard remote access was enabled. Applying hosting environment settings automatically starts a redeployment of the currently configured Git revision; it does not upload these local source changes.
+
+
+## Admin workspace
+
+The admin workspace now uses its own responsive sidebar, top bar and sign-in design. The public header, footer, animations and analytics are not mounted on admin routes.
+
+- `/admin`: dashboard with all-time status counts, 14-day activity, service demand and recent enquiries.
+- `/admin?view=enquiries`: searchable enquiries, status filters, pagination and a full brief dialog.
+- `/admin?view=reports`: enquiry activity, service distribution, status breakdown and UTC date-based counts.
+- `/admin?view=settings`: workspace/session information, website links and sign-out. Access credentials remain managed privately by the owner; no account creation or credential reset endpoint is added.
+
+`GET /api/admin/overview` returns aggregates only after authentication. `GET /api/admin/export` exports up to 10,000 matching enquiries as CSV, with quoted cells and spreadsheet formula protection. Search and status filters are shared with the enquiry list and remain parameterized. CSV exports are private and uncached. No test counts or illustrative revenue metrics are added to the dashboard.
