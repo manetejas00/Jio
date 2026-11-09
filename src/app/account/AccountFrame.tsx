@@ -50,7 +50,7 @@ export function AccountFrame({ children }: { children: ReactNode }) {
           })}
         </nav>
       </header>
-      <p className="notice" style={{marginBottom:24}}>Frontend preview. Client profiles, campaign milestones, and company details are demonstration mockups.</p>
+      <p className="notice" style={{marginBottom:24}}>Demonstration only. Profiles, campaign examples, and company details are placeholders, not real client records.</p><p className="notice">Frontend preview. Client profiles, campaign milestones, and company details are demonstration mockups.</p>
       <ViewTransition name="account-panel" share="account" default="none">
         {children}
       </ViewTransition>

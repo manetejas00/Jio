@@ -1,0 +1,56 @@
+[
+  {
+    "asset": "/brand/jio-marketing-logo-transparent.png",
+    "sourceBytes": 420143,
+    "localBytes": 420143,
+    "identical": true
+  },
+  {
+    "asset": "/brand/jio-marketing-logo.mp4",
+    "sourceBytes": 4595423,
+    "localBytes": 4595423,
+    "identical": true
+  },
+  {
+    "asset": "/detail/desk.jpg",
+    "sourceBytes": 167317,
+    "localBytes": 167317,
+    "identical": true
+  },
+  {
+    "asset": "/detail/digital-advertising.jpg",
+    "sourceBytes": 690514,
+    "localBytes": 690514,
+    "identical": true
+  },
+  {
+    "asset": "/detail/marketing-dashboard.jpg",
+    "sourceBytes": 723358,
+    "localBytes": 723358,
+    "identical": true
+  },
+  {
+    "asset": "/detail/pouches.jpg",
+    "sourceBytes": 231645,
+    "localBytes": 231645,
+    "identical": true
+  },
+  {
+    "asset": "/detail/seo-website.jpg",
+    "sourceBytes": 664133,
+    "localBytes": 664133,
+    "identical": true
+  },
+  {
+    "asset": "/detail/social-content.jpg",
+    "sourceBytes": 710335,
+    "localBytes": 710335,
+    "identical": true
+  },
+  {
+    "asset": "/brand/jio-marketing-logo.jpeg",
+    "sourceBytes": 91616,
+    "localBytes": 91616,
+    "identical": true
+  }
+]

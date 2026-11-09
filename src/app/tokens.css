@@ -1,23 +1,23 @@
 :root {
-  /* Sampled from the original supplied logo. See docs/design-system.md. */
-  --brand-forest: #103725;
-  --brand-lime: #a1fe3e;
+  /* Shared Flowstate palette. Legacy token names remain for existing routes. */
+  --brand-forest: #04050c;
+  --brand-lime: #95afff;
   --brand-cyan: #5df8fd;
-  --brand-mint: #4afbad;
-  --brand-white: #eefefe;
-  --color-background: #071e16;
-  --color-surface: #0d2a1f;
-  --color-raised: #153a2c;
+  --brand-mint: #9caaff;
+  --brand-white: #eef0f6;
+  --color-background: #04050c;
+  --color-surface: #0d1019;
+  --color-raised: #141820;
   --color-primary: var(--brand-lime);
   --color-secondary: var(--brand-cyan);
   --color-accent: var(--brand-mint);
   --color-heading: var(--brand-white);
-  --color-text: #b9cdc2;
-  --color-muted: #94b09f;
-  --color-border: #2b4b3b;
-  --color-on-primary: #103725;
-  --color-light: #eef3ed;
-  --color-dark-text: #103725;
+  --color-text: #b9becf;
+  --color-muted: #9ba2b6;
+  --color-border: #ffffff26;
+  --color-on-primary: #2f2f33;
+  --color-light: #eef0f6;
+  --color-dark-text: #04050c;
   --font-body: Arial, Helvetica, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
   --space-1: .25rem;

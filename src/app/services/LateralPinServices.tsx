@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { MagneticLink as Link } from "@/components/MagneticControl";
 import { Arrow } from "@/components/Studio";
-import { services } from "@/lib/studio";
+import { referenceServices as services } from "@/lib/referenceContent";
 import { gsap, ScrollTrigger, registerMotion } from "@/animations/gsap";
 
 const serviceMedia: Record<string, { src: string; alt: string; badge: string }> = {
@@ -46,6 +46,15 @@ export function LateralPinServices() {
   const fillRef = useRef<HTMLDivElement>(null);
   const slidesRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [desktop, setDesktop] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setDesktop(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     registerMotion();
@@ -62,6 +71,10 @@ export function LateralPinServices() {
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px)", () => {
+      const theme = getComputedStyle(section);
+      const activeColor = theme.getPropertyValue("--color-primary").trim();
+      const mutedColor = theme.getPropertyValue("--color-muted").trim();
+
       // Recreate exact timeline and ScrollTrigger pattern from CodePen pomvabo
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -93,7 +106,7 @@ export function LateralPinServices() {
       listItems.forEach((item, i) => {
         const previousItem = listItems[i - 1];
         if (previousItem) {
-          tl.set(item, { color: "#a3e635", opacity: 1 }, 0.5 * i)
+          tl.set(item, { color: activeColor, opacity: 1 }, 0.5 * i)
             .to(
               slides[i],
               {
@@ -104,7 +117,7 @@ export function LateralPinServices() {
               },
               "<"
             )
-            .set(previousItem, { color: "#7c7c6f", opacity: 0.55 }, "<")
+            .set(previousItem, { color: mutedColor, opacity: 0.55 }, "<")
             .to(
               slides[i - 1],
               {
@@ -116,7 +129,7 @@ export function LateralPinServices() {
               "<"
             );
         } else {
-          gsap.set(item, { color: "#a3e635", opacity: 1 });
+          gsap.set(item, { color: activeColor, opacity: 1 });
           gsap.set(slides[i], { autoAlpha: 1, y: 0 });
         }
       });
@@ -219,7 +232,7 @@ export function LateralPinServices() {
                 key={s.id}
                 className={`lateral-slide ${isActive ? "is-active" : ""}`}
                 role="tabpanel"
-                aria-hidden={!isActive}
+                aria-hidden={desktop && !isActive}
               >
                 <article id={s.id} className="lateral-card">
                   <div className="lateral-card-body">

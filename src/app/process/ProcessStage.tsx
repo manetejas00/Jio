@@ -7,6 +7,8 @@ import { Arrow } from "@/components/Studio";
 import { gsap, Observer, registerMotion } from "@/animations/gsap";
 import { horizontalLoop, type HorizontalLoopTimeline } from "@/animations/horizontalLoop";
 
+import { referenceProcess } from "@/lib/referenceContent";
+
 interface ProcessStep {
   number: string;
   tag: string;
@@ -18,13 +20,13 @@ interface ProcessStep {
   alt: string;
 }
 
-const steps: ProcessStep[] = [
+const localSteps: ProcessStep[] = [
   {
     number: "01",
     tag: "Stage 01 / Discovery & Research",
     badge: "Audit & Analysis",
     title: "Discover & audit",
-    copy: "We evaluate your business goals, target audience, competitive landscape, and current online visibility. This establishes a dependable baseline for your digital marketing strategy.",
+    copy: "We discuss your goals, audience, offer, and current marketing. A review of your website and channels helps identify useful starting points and questions to explore.",
     items: [
       "Digital presence & website audit",
       "Audience research & search intent analysis",
@@ -38,7 +40,7 @@ const steps: ProcessStep[] = [
     tag: "Stage 02 / Strategic Roadmap",
     badge: "Strategy & Planning",
     title: "Strategy & planning",
-    copy: "We identify the most effective marketing channels and develop a coordinated action plan across SEO, content, digital advertising, and social media to reach the right people.",
+    copy: "We recommend relevant services and agree on objectives, scope, budget, and timelines. The plan may bring together social media, branding, Meta Ads, creators, performance campaigns, or SEO.",
     items: [
       "Channel selection & resource allocation",
       "Content calendar & keyword roadmaps",
@@ -52,30 +54,36 @@ const steps: ProcessStep[] = [
     tag: "Stage 03 / Multi-Channel Execution",
     badge: "Campaign Launch",
     title: "Create & launch",
-    copy: "We produce high-value content, design targeted ad campaigns, optimize website landing pages, and launch initiatives across your selected digital platforms.",
+    copy: "We develop the agreed content, coordinate approvals, set up campaigns, and prepare relevant website pages. We check the work and available tracking before launch.",
     items: [
       "Ad copywriting & visual creative",
-      "SEO optimization & content publishing",
-      "Campaign setup with robust analytics tracking",
+      "SEO updates & content publishing",
+      "Campaign setup & agreed measurement",
     ],
     image: "/detail/digital-advertising.jpg",
     alt: "Campaign launch, copywriting, and analytics tracking",
   },
   {
     number: "04",
-    tag: "Stage 04 / Growth & Optimization",
+    tag: "Stage 04 / Review & Optimisation",
     badge: "Performance & Refinement",
     title: "Measure & refine",
-    copy: "Dependable marketing thrives on ongoing attention. We analyze traffic, engagement, and conversion metrics to continuously improve performance and maintain steady growth.",
+    copy: "We review available data such as reach, engagement, website visits, enquiries, and campaign costs. Clear reporting helps explain what happened and where testing or adjustments may be useful.",
     items: [
       "Transparent performance reviews",
       "Conversion pathway adjustments",
-      "Continuous channel & campaign refinement",
+      "Ongoing channel & campaign optimisation",
     ],
     image: "/detail/social-content.jpg",
     alt: "Data-driven performance review and ongoing refinement",
   },
 ];
+
+const steps = localSteps.map((step,index)=>({
+ ...step,
+ reference: referenceProcess[index],
+ items: Array.from(new Set([...referenceProcess[index].items,...step.items])),
+}));
 
 // Duplicate steps to guarantee a seamless, gap-free infinite loop on all screen widths
 const loopItems = [...steps, ...steps];
@@ -218,7 +226,7 @@ export function ProcessStage() {
                       {step.tag}
                     </p>
                     <h2>{step.title}</h2>
-                    <p className="process-panel-copy">{step.copy}</p>
+                    <p className="process-panel-copy">{step.reference.copy}</p><p className="process-panel-copy">{step.copy}</p>{step.reference.tag!==step.tag&&<p className="eyebrow">{step.reference.tag}</p>}
 
                     <ul className="process-panel-items">
                       {step.items.map((item) => (

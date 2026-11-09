@@ -17,6 +17,12 @@ const navItems = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY >= window.innerHeight - 120);
+    update(); window.addEventListener("scroll", update, {passive: true});
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   const headerRef = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => setOpen(false), []);
@@ -64,18 +70,18 @@ export function SiteHeader() {
         aria-current={pathname === "/contact" ? "page" : undefined}>
         Start a conversation <span aria-hidden="true">↗</span>
       </Link>
-      {mobile && <span className={styles.menuNote}>Strategy. Visibility. Growth.</span>}
+      {mobile && <span className={styles.menuNote}>Clear plans. Relevant audiences. Strategy. Visibility. Growth.</span>}
     </>;
   }
 
   return (
-    <header ref={headerRef} className={styles.header} data-navigation-layout="full-width">
+    <header ref={headerRef} className={styles.header} data-home={pathname === "/"} data-scrolled={scrolled}>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand} aria-label="JIO Marketing Home" onClick={closeMenu}>
           <Image src="/brand/jio-marketing-logo-transparent.png" alt="JIO Marketing"
             width={1678} height={937} sizes="(max-width: 900px) 136px, 174px" preload className={styles.logo} />
         </Link>
-        <nav className={styles.desktopNav} aria-label="Main Navigation">{links()}</nav>
+        <nav className={styles.desktopNav} aria-label="Main Navigation">{navItems.map(item => <Link key={item.href} className={styles.navLink} href={item.href} onClick={closeMenu}>{item.label}</Link>)}</nav><Link className={`${styles.cta} ${styles.desktopCta}`} href="/contact">Start a conversation <span aria-hidden="true">↗</span></Link>
         <button ref={menuButton} type="button" className={styles.menuButton} onClick={() => setOpen(value => !value)}
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-controls="mobile-navigation" aria-expanded={open}>

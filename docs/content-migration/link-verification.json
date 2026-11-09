@@ -1,0 +1,290 @@
+{
+  "links": [
+    {
+      "url": "http://127.0.0.1:4001/",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/#services",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/about",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/about#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/address",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/address#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/orders",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/orders#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/password",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/password#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/wishlist",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/account/wishlist#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/cart",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/cart#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact?service=advertising",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact?service=branding",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact?service=comprehensive",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact?service=content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact?service=seo",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact?service=social",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/contact?service=website",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail?study=advertising",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail?study=advertising#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail?study=seo",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail?study=seo#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail?study=social",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/detail?study=social#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/privacy",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/privacy#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/process",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/process#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#advertising",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#branding",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#influencer",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#performance",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#seo",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#social",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/services#website",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/shop",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/shop#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/style",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/style#main-content",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/work",
+      "status": 200,
+      "anchorValid": true
+    },
+    {
+      "url": "http://127.0.0.1:4001/work#main-content",
+      "status": 200,
+      "anchorValid": true
+    }
+  ],
+  "seoAnd404": [
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "body": "User-Agent: *\nAllow: /\nDisallow: /account/\nDisallow: /cart/\n\nSitemap: https://thenaturalbites.com/sitemap.xml\n"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>https://thenaturalbites.com</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>1</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/about</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/services</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.9</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/work</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>weekly</changefreq>\n<priority>0.9</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/process</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/detail</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/contact</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/privacy</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/style</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://thenaturalbites.com/shop</loc>\n<lastmod>2026-11-09T06:42:16.900Z</lastmod>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n</urlset>\n"
+    },
+    {
+      "path": "/migration-not-a-real-page",
+      "status": 404
+    }
+  ]
+}

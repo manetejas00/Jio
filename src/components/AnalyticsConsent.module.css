@@ -3,3 +3,7 @@
 .reopen { position: fixed; left: 16px; bottom: 12px; z-index: 40; padding: 7px 12px; border: 1px solid var(--color-border); border-radius: 100px; background: var(--color-background); color: var(--color-text); font-size: 10px; }
 .reopen:hover { border-color: var(--brand-mint); }
 @media(max-width:600px) { .banner { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px; } .actions { justify-content: end; } }
+:global(body:has(#hero-title)) .banner{background:#131723;border-color:#ffffff29;color:#b9becf}
+:global(body:has(#hero-title)) .allow{background:#fff;color:#2f2f33;border-color:#fff;border-radius:100px}
+:global(body:has(#hero-title)) .decline{border-color:#ffffff29;border-radius:100px;color:#eef0f6}
+:global(body:has(#hero-title)) .reopen{background:#090b13;color:#b9becf;border-color:#ffffff29}

@@ -133,8 +133,8 @@ button:hover > .arrow,
 }
 .card:hover {
   transform: translateY(-4px);
-  border-color: rgba(74, 251, 173, 0.45);
-  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35), 0 0 16px -4px rgba(74, 251, 173, 0.15);
+  border-color: rgba(130, 156, 255, 0.45);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35), 0 0 16px -4px rgba(130, 156, 255, 0.15);
 }
 .project-card {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);

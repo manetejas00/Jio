@@ -172,7 +172,7 @@ a:hover .work-image img { transform: scale(1.035); }
   background: var(--brand-lime);
   transform-origin: top left;
   border-radius: 2px;
-  box-shadow: 0 0 10px rgba(163, 230, 53, 0.4);
+  box-shadow: 0 0 10px rgba(130, 156, 255, 0.4);
 }
 
 .lateral-list {
@@ -319,7 +319,7 @@ a:hover .work-image img { transform: scale(1.035); }
   position: absolute;
   bottom: 14px;
   right: 14px;
-  background: rgba(14, 16, 15, 0.85);
+  background: rgba(10, 13, 23, 0.85);
   backdrop-filter: blur(8px);
   border: 1px solid var(--color-border);
   border-radius: 100px;
@@ -416,7 +416,7 @@ a:hover .work-image img { transform: scale(1.035); }
   background: var(--color-raised);
   color: var(--brand-lime);
   border-color: var(--brand-lime);
-  box-shadow: 0 0 16px rgba(163, 230, 53, 0.2);
+  box-shadow: 0 0 16px rgba(130, 156, 255, 0.2);
 }
 
 .process-pill-num {
@@ -536,7 +536,7 @@ a:hover .work-image img { transform: scale(1.035); }
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(163, 230, 53, 0.15);
+  background: rgba(130, 156, 255, 0.15);
   color: var(--brand-lime);
   font-size: 10px;
   font-weight: 700;
@@ -569,7 +569,7 @@ a:hover .work-image img { transform: scale(1.035); }
   position: absolute;
   bottom: 14px;
   right: 14px;
-  background: rgba(14, 16, 15, 0.85);
+  background: rgba(10, 13, 23, 0.85);
   backdrop-filter: blur(8px);
   border: 1px solid var(--color-border);
   border-radius: 100px;
@@ -644,3 +644,14 @@ a:hover .work-image img { transform: scale(1.035); }
 }
 
 
+/* Keep the immersive homepage flush with the viewport. */
+#main-content:has([data-flow-home]), #main-content:has(.hero) { padding-top: 0; }
+.flow-contact-page{background:#080a11;color:#b9becf;--color-heading:#eef0f6;--color-text:#b9becf;--color-muted:#a6adc1;--color-border:#ffffff26;--color-surface:#0d1019;--color-raised:#141820;--brand-lime:#95afff;--brand-mint:#95afff;--brand-forest:#0d1019;--color-on-primary:#2f2f33;padding-bottom:1px}
+.flow-contact-page .button{border-radius:100px;background:white;color:#2f2f33}.flow-contact-page .button-secondary{background:transparent;color:#eef0f6;border-color:#ffffff40}.flow-contact-page .form-success{background:#111827}.flow-contact-page .display-serif{font-family:inherit;font-style:normal}.flow-contact-page input,.flow-contact-page textarea,.flow-contact-page select{color:#eef0f6;background:#0d1019}
+/* Match the first paint and route loading state to the redesigned site. */
+html { background: #04050c; }
+.route-loading { min-height: 50svh; }
+.button { background: #fff; color: #2f2f33; border-radius: 100px; }
+.button:hover { background: #e0e8ff; }
+.button-secondary { background: transparent; color: #eef0f6; }
+.button-secondary:hover { background: #141820; }

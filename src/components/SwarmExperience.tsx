@@ -44,8 +44,11 @@ export function SwarmExperience() {
     // Show trigger whenever mounted or on route navigation
     const checkAndShow = () => {
       const swarm = pageWindow().SwarmCursors;
-      if (swarm?.showTrigger) {
-        swarm.showTrigger();
+      if (pathname === "/") {
+        swarm?.stop?.(false);
+        swarm?.hideTrigger?.();
+      } else {
+        swarm?.showTrigger?.();
       }
     };
 
@@ -59,5 +62,5 @@ export function SwarmExperience() {
     };
   }, [pathname]);
 
-  return <Script src="/swarm-cursors.js" strategy="afterInteractive" />;
+  return pathname === "/" ? null : <Script src="/swarm-cursors.js" strategy="afterInteractive" />;
 }

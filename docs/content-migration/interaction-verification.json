@@ -1,0 +1,58 @@
+[
+  {
+    "feature": "Process next/previous, stage pills, keyboard",
+    "result": "passed"
+  },
+  {
+    "feature": "Process drag and horizontal scroll",
+    "result": "passed"
+  },
+  {
+    "feature": "Six service panels, deliverables and service-specific enquiry link",
+    "result": "passed"
+  },
+  {
+    "feature": "Contact validation, service preselection, local brief preparation and downloaded file contents",
+    "result": "passed"
+  },
+  {
+    "feature": "Contact FAQs and brand film open/play/close",
+    "result": "passed"
+  },
+  {
+    "feature": "Mobile menu, all requested destinations, Escape and close-after-selection",
+    "result": "passed"
+  },
+  {
+    "feature": "Original homepage mobile accordion and normal scrolling",
+    "result": "passed"
+  },
+  {
+    "feature": "All 19 source URLs and concept variants, console errors after hydration fix",
+    "result": "passed"
+  },
+  {
+    "feature": "Source Experience Website link reuses existing /style interactive motion demo; start/stop",
+    "result": "passed"
+  },
+  {
+    "feature": "Six Services FAQs, no duplicate pinned service instances",
+    "result": "passed"
+  },
+  {
+    "feature": "Four concept filters and all four card/detail routes",
+    "result": "passed"
+  },
+  {
+    "feature": "Existing client-portal campaign filters and detail toggles",
+    "result": "passed"
+  },
+  {
+    "feature": "Homepage reduced-motion fallback and existing preference control",
+    "result": "passed"
+  },
+  {
+    "feature": "Preserved hero offscreen pause and sticky header after expanded homepage content",
+    "result": "passed"
+  }
+]

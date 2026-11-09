@@ -6,8 +6,6 @@ import { MagneticButtons } from "@/components/MagneticButtons";
 import { Analytics } from "@/components/Analytics";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PagePreloader } from "@/components/PagePreloader";
-import { SwarmExperience } from "@/components/SwarmExperience";
 import "./globals.css";
 const fraunces=localFont({src:"../assets/fonts/fraunces/Fraunces-VariableFont_SOFTWONKopszwght.ttf",variable:"--font-fraunces",display:"swap"});
 export const metadata = {
@@ -19,14 +17,14 @@ export const metadata = {
     template: "%s | JIO Marketing",
   },
   description:
-    "JIO Marketing is a dependable digital marketing company providing SEO, social media marketing, digital advertising, content creation, branding, and website marketing to help businesses improve their online presence and reach the right audience.",
+    "JIO Marketing helps businesses build their online presence with social media management, content and branding, Meta Ads, creator collaborations, performance marketing, and SEO and website marketing.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "JIO Marketing — Digital Marketing Services",
     description:
-      "Dependable digital marketing services: SEO, social media, digital advertising, content creation, and website optimization.",
+      "Social media, content and branding, Meta Ads, creator collaborations, performance marketing, and SEO and website marketing for your business.",
     url: "https://thenaturalbites.com",
     siteName: "JIO Marketing",
     locale: "en_US",
@@ -36,7 +34,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "JIO Marketing — Digital Marketing Services",
     description:
-      "Dependable digital marketing services: SEO, social media, digital advertising, content creation, and website optimization.",
+      "Social media, content and branding, Meta Ads, creator collaborations, performance marketing, and SEO and website marketing for your business.",
   },
 };
-export default function RootLayout({children}:{children:ReactNode}) {return <html lang="en" className={fraunces.variable}><body><MotionPreferenceProvider><PagePreloader/><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader/><main id="main-content"><RouteMotion>{children}</RouteMotion></main><SiteFooter/><Analytics/><MagneticButtons/><SwarmExperience/></MotionPreferenceProvider></body></html>;}
+export default function RootLayout({children}:{children:ReactNode}) {return <html lang="en" className={fraunces.variable} style={{ backgroundColor: "#04050c" }}><body style={{ backgroundColor: "#04050c" }}><MotionPreferenceProvider><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader/><main id="main-content"><RouteMotion>{children}</RouteMotion></main><SiteFooter/><Analytics/><MagneticButtons/></MotionPreferenceProvider></body></html>;}

@@ -1,1 +1,5 @@
-export default function Loading(){return <div className="container section" role="status"><span className="eyebrow">A fresh perspective is on its way</span><div className="loading-line"/><div className="loading-line"/><p className="note">Loading…</p></div>;}
+// Keep route transitions on the shared dark background. The homepage hero
+// provides its own entrance; a separate skeleton would flash before it.
+export default function Loading() {
+  return null;
+}

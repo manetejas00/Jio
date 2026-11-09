@@ -1,4 +1,5 @@
 "use client";
+import { referenceOrders } from "@/lib/referenceContent";
 import { MagneticButton } from "@/components/MagneticControl";
 import { useRef, useState } from "react";
 import { useFlipFilter } from "@/animations/useFlipFilter";
@@ -10,54 +11,56 @@ const groups = [
   { id: "planned", label: "Scheduled" },
 ];
 
-const orders = [
+const retainedOrders = [
   {
-    reference: "JIO-MKT-104",
+    reference: "PLACEHOLDER-01",
     group: "active",
     status: "In progress",
     place: "Search & Content Channels",
-    estimated: "Review cycle: Q2 2026",
+    estimated: "Review date: not set",
     address: "SEO & Content Marketing Scope",
     items: [
-      { name: "Search Engine Optimization (SEO)", price: "Active", detail: "Technical & on-page audit" },
-      { name: "Content Strategy & Copywriting", price: "Active", detail: "Monthly editorial calendar" },
+      { name: "SEO & Website Marketing", price: "Active", detail: "Technical & on-page audit" },
+      { name: "Content Creation & Branding", price: "Active", detail: "Monthly editorial calendar" },
     ],
     total: "Active Retainer",
   },
   {
-    reference: "JIO-MKT-108",
+    reference: "PLACEHOLDER-02",
     group: "active",
     status: "In progress",
     place: "Paid Advertising Channels",
-    estimated: "Campaign flight: Q2 2026",
+    estimated: "Campaign dates: not set",
     address: "Targeted Digital Advertising",
     items: [
-      { name: "Search Engine Ad Campaigns", price: "Active", detail: "Keyword targeting & bid management" },
-      { name: "Paid Social Media Advertising", price: "Active", detail: "Audience segmentation & creative testing" },
+      { name: "Performance Marketing", price: "Active", detail: "Keyword targeting & bid management" },
+      { name: "Meta Ads for Facebook & Instagram", price: "Active", detail: "Audience segmentation & creative testing" },
     ],
     total: "Active Flight",
   },
   {
-    reference: "JIO-MKT-092",
+    reference: "PLACEHOLDER-03",
     group: "completed",
     status: "Completed",
     place: "Web & Brand Presence",
-    estimated: "Completed: April 2026",
+    estimated: "Completion date: not set",
     address: "Website Marketing Optimization",
     items: [{ name: "Website Conversion Optimization", price: "Delivered", detail: "Landing page conversion pathway audit" }],
     total: "Delivered",
   },
   {
-    reference: "JIO-MKT-115",
+    reference: "PLACEHOLDER-04",
     group: "planned",
     status: "Scheduled",
     place: "Social Media Channels",
-    estimated: "Scheduled: June 2026",
+    estimated: "Schedule: not set",
     address: "Social Media Community Strategy",
-    items: [{ name: "Social Media Channel Strategy", price: "Scheduled", detail: "Multi-platform roadmap & scheduling" }],
+    items: [{ name: "Social Media Strategy & Management", price: "Scheduled", detail: "Multi-platform roadmap & scheduling" }],
     total: "Scheduled",
   },
 ];
+
+const orders = retainedOrders.map((order,index)=>({...order,source:referenceOrders[index]}));
 
 export function OrdersView() {
   const [group, setGroup] = useState("active");
@@ -81,7 +84,7 @@ export function OrdersView() {
   };
 
   return (
-    <div><p className="note" style={{marginBottom:24}}>Demonstration campaign engagements for JIO Marketing. These are sample service scopes illustrating client portal tracking.</p><div className={styles.body}>
+    <div><p className="note" style={{marginBottom:24}}>Placeholder campaign records only. These examples illustrate the portal layout and do not represent JIO Marketing clients, contracts, or delivered work.</p><p>Demonstration campaign engagements for JIO Marketing. These are sample service scopes illustrating client portal tracking.</p><div className={styles.body}>
       <div className={styles.statuses} role="group" aria-label="Campaign status">
         {groups.map((item) => {
           const count = orders.filter((order) => order.group === item.id).length;
@@ -114,7 +117,7 @@ export function OrdersView() {
               </div>
               <span className={styles.dots} aria-hidden="true" />
               <div className={styles.arrival}>
-                <p>{order.estimated}</p>
+                <p>{order.estimated}</p><p>{order.source.estimated}</p>
                 <p className={styles[order.group]}>{order.status}</p>
               </div>
               <p className={styles.address}>
@@ -124,12 +127,12 @@ export function OrdersView() {
             </div>
 
             <ul className={styles.items}>
-              {order.items.map((item) => (
+              {order.items.map((item,index) => (
                 <li className={styles.item} key={`${order.reference}-${item.name}`}>
                   <span className={styles.photo} aria-hidden="true">■</span>
                   <span>
                     <span className={styles.itemName}>{item.name}</span>
-                    <span className={styles.price}>{item.price}</span>
+                    <span className={styles.price}>{item.price}</span><span className={styles.price}>{order.source.items[index]?.name}</span>
                   </span>
                   <span className={styles.detail}>{item.detail}</span>
                 </li>
@@ -147,7 +150,7 @@ export function OrdersView() {
                 {expanded === order.reference ? "Hide details" : "Details"}
               </MagneticButton>
             </div>
-            {expanded === order.reference && <div className={styles.expanded} id={`order-${order.reference}`}><p>Engagement scope: {order.reference}</p><p>{order.items.map(item => `${item.name} (${item.detail})`).join(" · ")}</p><p>This preview demonstrates how JIO Marketing clients monitor active deliverables and marketing campaign milestones.</p></div>}
+            {expanded === order.reference && <div className={styles.expanded} id={`order-${order.reference}`}><p>Engagement scope: {order.reference}</p><p>{order.items.map(item => `${item.name} (${item.detail})`).join(" · ")}</p><p>This placeholder shows how campaign information could be displayed. No live client activity is connected.</p></div>}
           </article>
         ))}
       </div>

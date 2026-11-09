@@ -1,3 +1,4 @@
+import { PageMotion } from "@/animations/PageMotion";
 import { OrdersView } from "./OrdersView";
 
 export const metadata = {
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function AccountOrdersPage() {
-  return <OrdersView />;
+  return <PageMotion><OrdersView /></PageMotion>;
 }
