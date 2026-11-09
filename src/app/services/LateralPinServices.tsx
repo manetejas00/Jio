@@ -9,32 +9,32 @@ import { gsap, ScrollTrigger, registerMotion } from "@/animations/gsap";
 
 const serviceMedia: Record<string, { src: string; alt: string; badge: string }> = {
   seo: {
-    src: "/detail/seo-website.jpg",
+    src: "/assets/images/services/services-seo-optimization.jpg",
     alt: "Search Engine Optimization strategy and technical architecture",
     badge: "Organic Search",
   },
   social: {
-    src: "/detail/social-content.jpg",
+    src: "/assets/images/services/services-social-marketing.jpg",
     alt: "Social media marketing and community growth framework",
     badge: "Community & Channels",
   },
   advertising: {
-    src: "/detail/digital-advertising.jpg",
+    src: "/assets/images/services/services-digital-advertising.jpg",
     alt: "Digital advertising campaign management and performance tracking",
     badge: "Paid Campaigns",
   },
   content: {
-    src: "/detail/marketing-dashboard.jpg",
+    src: "/assets/images/services/services-content-creation.jpg",
     alt: "Content creation and digital editorial workflow",
     badge: "Editorial & Creative",
   },
   website: {
-    src: "/detail/desk.jpg",
+    src: "/assets/images/services/services-website-marketing.jpg",
     alt: "Website marketing and conversion path optimization",
     badge: "Conversion Optimization",
   },
   branding: {
-    src: "/detail/pouches.jpg",
+    src: "/assets/images/services/services-brand-identity.jpg",
     alt: "Branding, visual identity, and style guidelines",
     badge: "Visual Identity",
   },
@@ -208,7 +208,7 @@ export function LateralPinServices() {
         <div ref={slidesRef} className="lateral-right-col">
           {services.map((s, idx) => {
             const media = serviceMedia[s.id] || {
-              src: "/detail/marketing-dashboard.jpg",
+              src: "/assets/images/services/services-brand-identity.jpg",
               alt: s.title,
               badge: "Digital Service",
             };

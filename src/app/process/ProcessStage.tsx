@@ -30,7 +30,7 @@ const steps: ProcessStep[] = [
       "Audience research & search intent analysis",
       "Collaborative project brief & goal alignment",
     ],
-    image: "/detail/desk.jpg",
+    image: "/assets/images/process/process-stage-01-discover-audit.jpg",
     alt: "Marketing discovery, research, and digital presence audit",
   },
   {
@@ -44,7 +44,7 @@ const steps: ProcessStep[] = [
       "Content calendar & keyword roadmaps",
       "Clear campaign deliverables & timelines",
     ],
-    image: "/detail/seo-website.jpg",
+    image: "/assets/images/process/process-stage-02-strategy-planning.jpg",
     alt: "Strategic digital marketing planning and channel allocation",
   },
   {
@@ -58,7 +58,7 @@ const steps: ProcessStep[] = [
       "SEO optimization & content publishing",
       "Campaign setup with robust analytics tracking",
     ],
-    image: "/detail/digital-advertising.jpg",
+    image: "/assets/images/process/process-stage-03-create-launch.jpg",
     alt: "Campaign launch, copywriting, and analytics tracking",
   },
   {
@@ -72,7 +72,7 @@ const steps: ProcessStep[] = [
       "Conversion pathway adjustments",
       "Continuous channel & campaign refinement",
     ],
-    image: "/detail/social-content.jpg",
+    image: "/assets/images/process/process-stage-04-measure-refine.jpg",
     alt: "Data-driven performance review and ongoing refinement",
   },
 ];
