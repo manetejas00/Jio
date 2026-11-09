@@ -16,7 +16,24 @@
 
 ---
 
-## 2. Sampled Website Color Palette
+## 2. Strict Indian Identity & Demographic Standards
+
+In strict accordance with JIO Marketing's brand foundation, all generated and curated visual assets, human portraits, editorial photography, and copywriting adhere to a 100% Indian identity standard:
+
+- **Human Photography & Portraits:**
+  - 100% authentic Indian men and women across diverse professional roles (marketing directors, agency founders, UX strategists, data consultants).
+  - Natural Indian facial features, authentic skin tones, and genuine professional expressions.
+  - Indian workplace environments (contemporary agency studios and corporate boardrooms appropriate for Indian business hubs like Mumbai, Pune, Bengaluru, Delhi NCR, and Hyderabad).
+  - Absolute exclusion of non-Indian or mixed-nationality personas.
+- **Indian Names & Business Context:**
+  - Exclusively authentic Indian personal names and surnames across all regions (e.g., *Priya Sharma*, *Rahul Deshmukh*, *Sneha Patil*, *Amit Kulkarni*, *Neha Verma*, *Rohan Mehta*, *Pooja Shah*, *Anjali Joshi*, *Aarav Sharma*).
+  - All location references reflect major Indian commercial centers.
+  - Contact and form mockups utilize Indian naming formats and `.in` domain conventions.
+  - Currency contexts and marketing scopes align strictly with Indian business ecosystems (₹).
+
+---
+
+## 3. Sampled Website Color Palette
 
 All created assets were art-directed to complement the exact sRGB pixel values sampled from the authentic JIO Marketing visual identity:
 

@@ -41,8 +41,7 @@ export function TestimonialsSection() {
   }, [selectedCategory]);
 
   // GSAP ScrollTrigger Entrance Animation
-  useMotion(sectionRef, (element, { reduced }) => {
-    if (reduced) return;
+  useMotion(sectionRef, (element, { desktop }) => {
     registerMotion();
 
     const cards = element.querySelectorAll(`.${styles.card}`);
@@ -51,7 +50,7 @@ export function TestimonialsSection() {
     gsap.fromTo(
       cards,
       {
-        y: 36,
+        y: desktop ? 36 : 20,
         opacity: 0,
       },
       {
