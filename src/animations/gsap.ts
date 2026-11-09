@@ -10,8 +10,7 @@ export function registerMotion() {
     ScrollTrigger,
     SplitText,
     Flip,
-    Observer,
-    Draggable
+    Observer
   );
 }
 
