@@ -16,10 +16,10 @@ HOSTINGER_HOST="${HOSTINGER_HOST:-}"
 HOSTINGER_USER="${HOSTINGER_USER:-}"
 HOSTINGER_PORT="${HOSTINGER_PORT:-22}"
 DEPLOY_PATH="${DEPLOY_PATH:-/var/www/thenaturalbites/current}"
-PRODUCTION_URL="${PRODUCTION_URL:-https://thenaturalbites.com}"
+PRODUCTION_URL="${PRODUCTION_URL:-https://jiomarketing.in}"
 
 echo -e "${BLUE}=================================================================${NC}"
-echo -e "${BLUE}       HOSTINGER PRODUCTION DEPLOYMENT: thenaturalbites.com      ${NC}"
+echo -e "${BLUE}       HOSTINGER PRODUCTION DEPLOYMENT: jiomarketing.in          ${NC}"
 echo -e "${BLUE}=================================================================${NC}"
 
 # Step 1: Pre-deployment checks

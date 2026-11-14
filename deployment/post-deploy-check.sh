@@ -4,7 +4,7 @@
 # ==============================================================================
 set -euo pipefail
 
-TARGET_DOMAIN="${1:-https://thenaturalbites.com}"
+TARGET_DOMAIN="${1:-https://jiomarketing.in}"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'

@@ -9,33 +9,33 @@ import { gsap, ScrollTrigger, registerMotion } from "@/animations/gsap";
 
 const serviceMedia: Record<string, { src: string; alt: string; badge: string }> = {
   seo: {
-    src: "/detail/seo-website.jpg",
-    alt: "Search Engine Optimization strategy and technical architecture",
+    src: "/images/services/seo-search-architecture.webp",
+    alt: "Search Engine Optimization strategy, crawl diagnostics, and keyword intelligence",
     badge: "Organic Search",
   },
   social: {
-    src: "/detail/social-content.jpg",
-    alt: "Social media marketing and community growth framework",
+    src: "/images/services/social-media-production.webp",
+    alt: "Social media marketing, content creation, and creator production in commercial studio",
     badge: "Community & Channels",
   },
   advertising: {
-    src: "/detail/digital-advertising.jpg",
-    alt: "Digital advertising campaign management and performance tracking",
+    src: "/images/services/digital-advertising-campaigns.webp",
+    alt: "Digital advertising campaign management, multi-channel ad sets, and ROAS tracking",
     badge: "Paid Campaigns",
   },
   content: {
-    src: "/detail/marketing-dashboard.jpg",
-    alt: "Content creation and digital editorial workflow",
+    src: "/images/services/content-creative-editorial.webp",
+    alt: "Content creation, brand styling, color swatches, and editorial design workflow",
     badge: "Editorial & Creative",
   },
   website: {
-    src: "/detail/desk.jpg",
-    alt: "Website marketing and conversion path optimization",
+    src: "/images/services/website-conversion-optimization.webp",
+    alt: "Website marketing, responsive UX layout, and conversion path optimization",
     badge: "Conversion Optimization",
   },
   branding: {
-    src: "/detail/digital-branding.jpg",
-    alt: "Branding, visual identity design system, and digital guidelines",
+    src: "/images/services/branding-visual-identity.webp",
+    alt: "Branding, corporate visual identity design system, and digital brand guidelines",
     badge: "Visual Identity",
   },
 };
@@ -221,7 +221,7 @@ export function LateralPinServices() {
         <div ref={slidesRef} className="lateral-right-col">
           {services.map((s, idx) => {
             const media = serviceMedia[s.id] || {
-              src: "/detail/marketing-dashboard.jpg",
+              src: "/images/services/digital-advertising-campaigns.webp",
               alt: s.title,
               badge: "Digital Service",
             };

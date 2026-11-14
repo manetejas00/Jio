@@ -32,8 +32,8 @@ const localSteps: ProcessStep[] = [
       "Audience research & search intent analysis",
       "Collaborative project brief & goal alignment",
     ],
-    image: "/detail/desk.jpg",
-    alt: "Marketing discovery, research, and digital presence audit",
+    image: "/images/process/stage-01-discovery-audit.webp",
+    alt: "Marketing discovery research, website audit notes, and collaborative project alignment",
   },
   {
     number: "02",
@@ -46,8 +46,8 @@ const localSteps: ProcessStep[] = [
       "Content calendar & keyword roadmaps",
       "Clear campaign deliverables & timelines",
     ],
-    image: "/detail/seo-website.jpg",
-    alt: "Strategic digital marketing planning and channel allocation",
+    image: "/images/process/stage-02-strategy-roadmap.webp",
+    alt: "Strategic roadmap planning session, channel allocation, and campaign milestones",
   },
   {
     number: "03",
@@ -60,8 +60,8 @@ const localSteps: ProcessStep[] = [
       "SEO updates & content publishing",
       "Campaign setup & agreed measurement",
     ],
-    image: "/detail/digital-advertising.jpg",
-    alt: "Campaign launch, copywriting, and analytics tracking",
+    image: "/images/process/stage-03-creative-launch.webp",
+    alt: "Multi-channel campaign creative launch, ad deployment, and tracking activation",
   },
   {
     number: "04",
@@ -74,8 +74,8 @@ const localSteps: ProcessStep[] = [
       "Conversion pathway adjustments",
       "Ongoing channel & campaign optimisation",
     ],
-    image: "/detail/social-content.jpg",
-    alt: "Data-driven performance review and ongoing refinement",
+    image: "/images/process/stage-04-review-optimization.webp",
+    alt: "Data-driven performance review, conversion pathway adjustments, and campaign optimization",
   },
 ];
 

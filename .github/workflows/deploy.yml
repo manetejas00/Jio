@@ -91,4 +91,4 @@ jobs:
       - name: Post-Deployment Smoke Test
         run: |
           chmod +x deployment/post-deploy-check.sh
-          ./deployment/post-deploy-check.sh "https://thenaturalbites.com" || true
+          ./deployment/post-deploy-check.sh "https://jiomarketing.in" || true

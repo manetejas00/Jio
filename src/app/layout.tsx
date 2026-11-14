@@ -10,7 +10,7 @@ import "./globals.css";
 const fraunces=localFont({src:"../assets/fonts/fraunces/Fraunces-VariableFont_SOFTWONKopszwght.ttf",variable:"--font-fraunces",display:"swap"});
 export const metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://thenaturalbites.com"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://jiomarketing.in"
   ),
   title: {
     default: "JIO Marketing — Digital Marketing Services",
@@ -25,7 +25,7 @@ export const metadata = {
     title: "JIO Marketing — Digital Marketing Services",
     description:
       "Social media, content and branding, Meta Ads, creator collaborations, performance marketing, and SEO and website marketing for your business.",
-    url: "https://thenaturalbites.com",
+    url: "https://jiomarketing.in",
     siteName: "JIO Marketing",
     locale: "en_US",
     type: "website",

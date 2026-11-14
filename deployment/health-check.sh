@@ -5,7 +5,7 @@
 # ==============================================================================
 set -euo pipefail
 
-TARGET_URL="${1:-https://thenaturalbites.com}"
+TARGET_URL="${1:-https://jiomarketing.in}"
 EXPECTED_STATUS="${2:-200}"
 
 STATUS=$(curl -s -o /dev/null -w "%{http_code}" -L "$TARGET_URL" || echo "000")

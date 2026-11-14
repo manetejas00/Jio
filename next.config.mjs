@@ -5,10 +5,14 @@ const nextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
-  allowedDevOrigins: ["127.0.0.1", "localhost", "thenaturalbites.com"],
+  allowedDevOrigins: ["127.0.0.1", "localhost", "jiomarketing.in"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "jiomarketing.in",
+      },
       {
         protocol: "https",
         hostname: "thenaturalbites.com",
