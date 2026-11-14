@@ -82,7 +82,7 @@ const localSteps: ProcessStep[] = [
 const steps = localSteps.map((step,index)=>({
  ...step,
  reference: referenceProcess[index],
- items: Array.from(new Set([...referenceProcess[index].items,...step.items])),
+ items: step.items,
 }));
 
 // Duplicate steps to guarantee a seamless, gap-free infinite loop on all screen widths

@@ -34,8 +34,8 @@ const serviceMedia: Record<string, { src: string; alt: string; badge: string }> 
     badge: "Conversion Optimization",
   },
   branding: {
-    src: "/detail/pouches.jpg",
-    alt: "Branding, visual identity, and style guidelines",
+    src: "/detail/digital-branding.jpg",
+    alt: "Branding, visual identity design system, and digital guidelines",
     badge: "Visual Identity",
   },
 };

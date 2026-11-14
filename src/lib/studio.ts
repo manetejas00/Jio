@@ -5,7 +5,7 @@ export const services = [
     number: "01",
     title: "Social Media Strategy & Management",
     short: "Give your social channels direction.",
-    copy: "We plan what to share, where to share it, and how to keep your channels active. Content calendars, publishing, and community management help your business show up consistently and build connections with relevant audiences.",
+    copy: "Strategic channel planning, content calendars, publishing, and active community management to build a consistent social presence.",
     items: ["Channel strategy & content calendars", "Post scheduling & community management", "Engagement reviews & reporting"],
   },
   {
@@ -13,7 +13,7 @@ export const services = [
     number: "02",
     title: "Content Creation & Branding",
     short: "Make your message clear and consistent.",
-    copy: "We shape your brand messaging and create copy, visuals, and social content around it. A consistent voice and visual identity can help people understand your business and recognise it across channels.",
+    copy: "Distinct brand messaging, visual guidelines, social creative, and short-form video that make your business instantly recognisable.",
     items: ["Brand messaging & visual guidelines", "Social creative, copy & video content", "Campaign content & editorial planning"],
   },
   {
@@ -21,7 +21,7 @@ export const services = [
     number: "03",
     title: "Meta Ads for Facebook & Instagram",
     short: "Reach people with relevant paid campaigns.",
-    copy: "We plan and manage Facebook and Instagram campaigns around your audience, objectives, and agreed budget. Audience research, ad creative, testing, and reporting help you understand how your campaigns perform and where to make adjustments.",
+    copy: "Precision-targeted Facebook and Instagram ad campaigns focused on measurable reach, creative testing, and transparent reporting.",
     items: ["Campaign planning & audience research", "Ad creative, setup & testing", "Budget monitoring & performance reporting"],
   },
   {
@@ -29,7 +29,7 @@ export const services = [
     number: "04",
     title: "Influencer Marketing & Creator Collaborations",
     short: "Connect through relevant creators.",
-    copy: "We help identify creators whose content and audience fit your brand. From outreach and collaboration briefs to content coordination and review, we support partnerships that can introduce your business to interested communities.",
+    copy: "Strategic creator collaborations from vetting and briefs to content coordination, connecting your brand with engaged audiences.",
     items: ["Creator research & outreach", "Collaboration briefs & content coordination", "Disclosure planning & campaign review"],
   },
   {
@@ -37,7 +37,7 @@ export const services = [
     number: "05",
     title: "Performance Marketing",
     short: "Plan, measure, and refine your campaigns.",
-    copy: "We connect campaign planning, lead generation activity, landing pages, and measurement. Ongoing optimisation and clear reporting help you assess enquiries, understand campaign costs, and make informed decisions about your marketing spend.",
+    copy: "End-to-end campaign planning, conversion tracking, landing page optimization, and actionable budget reporting.",
     items: ["Campaign planning & lead generation", "Tracking, testing & optimisation", "Reporting & budget reviews"],
   },
   {
@@ -45,7 +45,7 @@ export const services = [
     number: "06",
     title: "SEO & Website Marketing",
     short: "Help people find and understand your business.",
-    copy: "We review search intent, website content, technical SEO, and the steps visitors take on your site. Relevant pages and clearer enquiry routes can support search visibility and help visitors decide whether your business meets their needs.",
+    copy: "Intent-driven keyword research, on-page SEO, technical health audits, and enquiry path optimization to drive organic growth.",
     items: ["Keyword research & on-page SEO", "Technical SEO & website content", "Landing pages, enquiry paths & analytics"],
   },
 ];
